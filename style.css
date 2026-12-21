@@ -216,3 +216,127 @@ footer .brand{width:100%}
   .trailer{max-width:135px;text-align:left;line-height:1.3}
   .trailer .circle{flex:none}
 }
+/* Saint Rose — San Fierro */
+@font-face{font-family:Russo;src:url(assets/russoone.ttf) format("truetype");font-display:swap}
+@font-face{font-family:West;src:url(assets/unifrakturcook.ttf) format("truetype");font-display:swap}
+:root{--gold:#ffbf3e;--red:var(--gold);--ink:#100f11;--paper:#fff6e3;--top:clamp(74px,9.3vh,98px)}
+body{color:var(--paper);background:#100f11}
+header,header.solid,header.open{background:var(--ink);border-bottom:3px solid #060607}
+.bar{border:0}
+.brand{font-family:Russo;font-weight:400;letter-spacing:-.04em}
+.brand small{color:var(--gold);letter-spacing:.23em}
+.forum{border:2px solid #fff3da;border-radius:4px;color:#fff4df;font-weight:650}
+nav a.active{color:var(--gold)}
+nav a:after{box-shadow:none;bottom:0;height:4px}
+#home{min-height:max(664px,100svh);padding:calc(var(--top) + 60px) 0 170px}
+.scenes{top:var(--top);height:calc(100% - var(--top));mask-image:none}
+.scene{object-position:61% 0}
+.scene:nth-child(2){object-position:65% 42%}
+.scene:nth-child(3){object-position:51% 37%}
+.shadow{background:linear-gradient(0deg,#0e0d10 0%,#0e0d10ec 5%,#0e0d1000 29%)}
+.glow{background:radial-gradient(ellipse at 91% 60%,#ff610030,transparent 35%)}
+.fire{width:63%;bottom:-8%;right:-18%;opacity:.58;transition:opacity .4s}
+[data-view="1"] .fire{opacity:.12}
+[data-view="2"] .fire{opacity:.75}
+#sparks{mask-image:linear-gradient(transparent 25%,#000a 61%,black)}
+.titleArt{font-size:min(7.7vw,12.4vh,146px);transform:rotate(-4deg);width:5.49em;position:relative;isolation:isolate}
+.server{display:table;background:var(--ink);font:400 clamp(13px,.163em,25px)/1.2 Russo,sans-serif;letter-spacing:.13em;color:var(--gold);padding:.38em .82em;margin-bottom:.75em}
+h1{font:400 1em/.91 Russo,Impact,sans-serif;letter-spacing:-.046em;color:var(--paper);margin:0;filter:drop-shadow(.038em .062em 0 #09080a)}
+h1 span{display:block;width:max-content;-webkit-text-stroke:.146em #0b0a0b;paint-order:stroke fill;transform:scaleX(.91);transform-origin:left center}
+h1 span+span{color:inherit;margin-top:0;transform:scaleX(.745)}
+.script{font:400 .94em/.94 West,serif;color:var(--gold);position:relative;transform-origin:center top;text-align:right;-webkit-text-stroke:.108em #0b0a0b;paint-order:stroke fill;filter:drop-shadow(.035em .05em 0 #0b0a0b);margin:-.04em 0 0;white-space:nowrap}
+.actions{margin-top:clamp(38px,6.6vh,82px);gap:18px}
+.primary,.trailer{height:58px;gap:12px;padding:0 27px;background:var(--gold);border:3px solid #0a0909;box-shadow:3px 4px #0a0909;border-radius:5px;color:#13100e;line-height:1;font:400 1rem Russo,Golos,sans-serif;text-transform:uppercase;letter-spacing:.012em}
+.primary:hover,.trailer:hover{background:#ffde80;transform:translateY(-3px);box-shadow:3px 7px #0a0909}
+.trailer{background:#171618;color:#fff6e4;border-color:#0a0909;max-width:none;box-shadow:inset 0 0 0 1.6px #fff3d8,3px 4px #0a0909}
+.trailer:hover{color:#121112}
+.trailer .circle,.trailer:hover .circle{border:0;background:none;width:auto;height:auto}
+.trailer .icon{width:17px}
+.primary .icon{stroke-width:2.4}
+.controls{bottom:clamp(24px,4.4vh,54px);gap:30px}
+.dispatch{order:-1;display:flex;align-items:center;gap:20px;text-shadow:1px 2px 2px black}
+.radar{position:relative;flex:none;width:clamp(84px,7vw,112px);aspect-ratio:1;border:4px solid #060608;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fbf3df;isolation:isolate;background:#8fc9ce}
+.radar img{width:180%;height:180%;max-width:none;position:absolute;top:-35%;left:-24%;transition:transform 1s;transform:translate(-5%,-2%)}
+.radar svg{position:absolute;width:37%;left:31%;top:32%;transform:rotate(26deg);filter:drop-shadow(1px 2px 0 #000)}
+.radar b{font:400 .85rem Russo;position:absolute;top:2%;left:44%;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+#district{font:400 clamp(1.9rem,2.4vw,3rem)/1 West,serif;color:#fff5da;letter-spacing:.015em}
+.comms p{font-size:.94rem;font-weight:550;margin-top:6px;line-height:1.35;color:white}
+.comms strong{color:var(--gold)}
+.pager{position:absolute;left:50%;translate:-50% 0}
+.pager .circle,#viewer .circle{border:1.5px solid #fff6df99;background:#151315bd}
+.pager .circle:hover,#viewer .circle:hover{color:#171618;background:var(--gold)}
+.track{margin-left:7px}.track i{width:6vw}
+#sound{font:400 .87rem Russo;letter-spacing:.06em}
+#motion{height:42px}
+h2{font-family:Russo,sans-serif;font-weight:400;line-height:.98;font-size:clamp(2.5rem,5vw,6rem)}
+#gallery{background:#ffbf3e;color:#131214}
+#gallery em,#gallery .label{color:#131214}
+#gallery .bars{background:repeating-linear-gradient(90deg,#131214 0 6px,transparent 6px 10px)}
+.shots button,.feature{border-radius:0;border:4px solid #08080a;box-shadow:5px 6px #08080a;color:var(--paper);transform:skewX(-3deg)}
+.shots img,.feature img{transform:skewX(3deg) scale(1.09)}
+.shots button:hover{translate:0 -4px}
+.shots button:hover img{transform:skewX(3deg) scale(1.16)}
+.feature{transform:none}
+.feature img{transform:none}
+.shots span{font-family:Russo,Golos,sans-serif;font-weight:400;text-shadow:2px 2px #100f10}
+.joinBanner{background-position:center 55%}
+#join h2{font-size:clamp(2rem,4vw,2.7rem)}
+@media(max-width:1180px){
+  .track{display:none}.controls{gap:20px}
+  .dispatch{gap:16px}.comms p{max-width:245px}
+  .primary,.trailer{height:54px;padding-inline:20px;font-size:.95rem}
+  .actions{gap:14px}
+}
+@media(max-width:940px){
+  .comms p{max-width:174px}.pager{gap:8px;left:55%}
+  #sound{font-size:.75rem;gap:8px}
+  .scene{object-position:42% 0}
+  .primary,.trailer{padding:0 15px;font-size:.9rem;gap:8px}
+  .intro{margin-top:0}
+}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+  :root{--top:68px}
+  .brand{font-size:1.13rem}.brand small{letter-spacing:.2em}
+  #home{min-height:max(680px,100svh);align-items:end;padding:0 0 clamp(126px,16svh,156px)}
+  .scenes{height:66%;top:var(--top);mask-image:linear-gradient(black 66%,transparent 100%)}
+  .scene{object-position:76% 0}.scene:nth-child(2){object-position:87% 45%}.scene:nth-child(3){object-position:72% 45%}
+  .shadow{background:linear-gradient(transparent 35%,#110f110d 50%,#0d0b0dc9 70%,#100e10 99%)}
+  .fire{width:140%;right:-40%;bottom:8%;opacity:.6}
+  .intro{margin-top:max(318px,42svh)}
+  .titleArt{font-size:min(15.7vw,8.65svh);margin:auto}
+  .server{font-size:clamp(.65rem,2.6vw,.88rem);margin-bottom:.55em}
+  .actions{margin-top:28px;justify-content:center;gap:12px}
+  .actions .primary,.actions .trailer{font-size:clamp(.79rem,3.35vw,1.05rem);padding:0 14px;gap:8px;height:50px}
+  .controls{bottom:clamp(19px,3.4svh,34px);gap:12px}
+  .dispatch{gap:12px;flex:1}
+  .comms p{font-size:.8rem;margin-top:4px;max-width:190px}
+  .radar{width:68px;border-width:3px}
+  #district{font-size:1.63rem}
+  .pager{position:static;translate:none}
+  .pager .circle{width:38px;height:38px}
+  .controls{display:contents}.dispatch,.pager{position:absolute;bottom:clamp(20px,3.8svh,34px);left:5.25%;max-width:calc(89% - 88px);min-height:68px}.pager{left:auto;right:5.25%}.options{position:absolute;top:calc(var(--top) + 18px);left:5.25%;background:#100e10dd;padding:0 7px 0 9px;border-radius:4px}
+  #soundText{display:none}#motion{height:23px;margin-left:4px;padding-left:9px}
+  #sound{min-height:38px}
+  .shots span{font-family:Golos,sans-serif;font-weight:650;font-size:.93rem}
+  .shots button{border-width:3px;box-shadow:3px 3px #100f11;transform:none}
+  .joinBanner h2{max-width:9ch}
+  #join .primary{font-size:.82rem;padding-inline:9px}
+}
+@media(max-width:370px){
+  .brand{white-space:nowrap;font-size:1rem}.brand small{font-size:.46rem}.bar{gap:7px}.actions .primary,.actions .trailer{padding-inline:10px;font-size:.75rem}
+  .comms p{font-size:.76rem}.radar{width:54px}
+  .controls{gap:6px}.pager .circle{width:34px;height:34px}
+  .intro{margin-top:300px}
+  .shots .icon{display:none}
+}
+@media(min-aspect-ratio:2/1) and (min-width:1100px){
+  .scene{object-fit:fill}
+}
+@media(min-width:941px) and (max-aspect-ratio:17/10) and (min-aspect-ratio:4/5){
+  .scenes{height:max(52vw,calc(85% - var(--top)));mask-image:linear-gradient(black 80%,transparent 100%)}
+  .shadow{background:linear-gradient(transparent 62%,#0e0d10ee 96%)}
+}
+@media(min-width:941px) and (max-width:1300px){
+  .comms p{max-width:260px}
+  .pager{left:55%}
+}

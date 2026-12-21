@@ -34,12 +34,22 @@ function handleScroll(){
 }
 addEventListener('scroll',handleScroll,{passive:true});
 handleScroll();
+const calls = [
+  ['San Fierro','Первый расчёт, на выезд!',-5,-2],
+  ['Doherty','Едем через Догерти. Дайте проезд!',-19,-11],
+  ['Easter Basin','Пожар на складе. Подаём воду!',-29,16]
+];
 function switchScene(step){
   scene=(scene+step+scenes.length)%scenes.length;
   scenes.forEach((s,i)=>s.classList.toggle('current',i===scene));
   $('#count').textContent='0'+(scene+1);
   $('.track em').style.width=((scene+1)*100/scenes.length)+'%';
-  enter([$('#count')],8);
+  const [place, report, x, y] = calls[scene];
+  $('#district').textContent=place;
+  $('#report').textContent=report;
+  $('.radar img').style.transform='translate('+x+'%, '+y+'%)';
+  hero.dataset.view=scene;
+  enter([$('#count'),$('.comms')],8);
   if(motion)burst();
 }
 function showPhoto(n){
@@ -90,7 +100,7 @@ all('dialog').forEach(el=>{
     sync();
   };
 });
-const jobArt=[['crew','Расчёт тушит пожар у склада'],['engine','Пожарная машина в пути'],['shot0','Снаряжение в департаменте'],['watch','Пожарный в шлеме']];
+const jobArt=[['crew','Расчёт тушит пожар у склада'],['engine','Пожарная машина в пути'],['shot0','Пожарный с рацией'],['watch','Сотрудник FD в Сан-Фиерро']];
 all('.duties details').forEach((el,i)=>el.ontoggle=()=>{
   if(!el.open)return;
   const pic=$('.feature img');
@@ -158,8 +168,9 @@ function sync(){
     cancelAnimationFrame(frame);frame=0;fire.pause();
   }
   $('#sound').setAttribute('aria-pressed',String(sound));
-  $('#soundText').textContent=sound?'Звук вкл':'Звук выкл';
-  if(sound&&visible)ambience.play().catch(()=>{if(sound&&!ambience.paused)return;sound=false;$('#sound').setAttribute('aria-pressed','false');$('#soundText').textContent='Звук выкл'});
+  $('#sound').setAttribute('aria-label',(sound?'Выключить':'Включить')+' музыку West Coast');
+  $('#soundText').textContent=sound?'Радио вкл':'Радио выкл';
+  if(sound&&visible)ambience.play().catch(()=>{if(sound&&!ambience.paused)return;sound=false;$('#sound').setAttribute('aria-pressed','false');$('#soundText').textContent='Радио выкл'});
   else ambience.pause();
 }
 $('#motion').onclick=()=>{motion=!motion;sync()};
