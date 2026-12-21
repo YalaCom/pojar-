@@ -26,7 +26,7 @@ function toggleMenu(show) {
 }
 menu.onclick=()=>toggleMenu(!header.classList.contains('open'));
 document.addEventListener('click',e=>{ if(!menu.contains(e.target))toggleMenu(false) });
-const nav=all('nav a');
+const nav=all('#links a');
 function handleScroll(){
   header.classList.toggle('solid',scrollY>35);
   const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop() || nav[0];
@@ -54,10 +54,13 @@ function switchScene(step){
 }
 function showPhoto(n){
   photo=(n+shots.length)%shots.length;
+  all('[data-filter]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Math.floor(photo/3))));
+  shots.forEach((card,i)=>card.hidden=Math.floor(photo/3)!==Math.floor(i/3));
   const shot=shots[photo], image=$('#viewer img');
   image.src=shot.querySelector('img').src;
   image.alt=shot.textContent;
   $('#viewer span').textContent=shot.textContent;
+  $('#wallpaper').href=image.src;
   enter([image],10);
 }
 function arrows(area, move){
@@ -76,6 +79,7 @@ arrows(hero,switchScene);
 arrows(viewer,d=>showPhoto(photo+d));
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')toggleMenu(false);
+  if(e.target.matches('input,textarea'))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
   const d=e.key==='ArrowRight'?1:-1;
   if(viewer.open)showPhoto(photo+d);
@@ -93,6 +97,7 @@ all('[data-open]').forEach(b=>b.onclick=()=>openDialog($('#'+b.dataset.open)));
 all('dialog').forEach(el=>{
   el.querySelector('.close').onclick=()=>el.close();
   el.onclick=e=>{
+    if(e.target!==el)return;
     const rect=el.getBoundingClientRect();
     if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)el.close();
   };
@@ -194,7 +199,7 @@ function rememberWelcome() {
 }
 function showWelcome(manual = false) {
   if ($('dialog[open]')) return;
-  if (!manual && (welcomeSeen() || document.hidden || scrollY > 60 ||
+  if (!manual && ((location.hash && location.hash!=='#home') || welcomeSeen() || document.hidden || scrollY > 60 ||
       header.classList.contains('open') || document.activeElement !== document.body)) return;
   openDialog(invitation);
 }

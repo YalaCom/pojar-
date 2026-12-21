@@ -12,7 +12,10 @@
 <link rel="preload" href="assets/unifrakturcook.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/anime.min.js"></script>
+<link rel="stylesheet" href="portal.css">
 <script defer src="app.js"></script>
+<script defer src="portal.js"></script>
+<script defer src="arcade.js"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -24,12 +27,16 @@
 <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="firemark" viewBox="0 0 25 30"><path fill="currentColor" stroke="none" d="M12 0C14 9 2 10 5 18Q1 16 2 12C-4 23 5 30 12 30Q6 26 12 18Q12 22 15 23Q17 22 16 19Q20 25 15 30C27 26 27 14 21 9Q22 14 18 16C21 9 17 4 12 0Z"/></symbol>
+<symbol id="radioIcon" viewBox="0 0 24 24"><path d="M9 10v4m3-8v12m3-10v8M6 4a11 11 0 0 0 0 16M18 4a11 11 0 0 1 0 16"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M5 10v-1a7 7 0 0 1 14 0v1M3 15v6h18v-6M12 7v9m-4-4 4 4 4-4"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8C22 5 24 22 19 19l-4-3H9l-4 3C0 22 2 5 8 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></symbol>
 </defs></svg>
 <header>
 <div class="wrap bar">
 <a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a>
 <nav id="links" aria-label="Основное меню">
-<a href="#home" class="active">Главная</a><a href="#service">О службе</a><a href="#gallery">Галерея</a><a href="#faq">Вопросы</a>
+<a href="#home">Главная</a><a href="#dispatch">Выезды</a><a href="#service">Служба</a><a href="#bonus">Премии</a><a href="#academy">Академия</a><a href="#profile">Личное дело</a><a href="#quests">Квесты</a><a href="#gallery">Галерея</a><a href="#air">Рация</a><a href="#faq">Вопросы</a>
 </nav>
 <a class="forum" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Форум<span> Arizona RP</span></a>
 <button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
@@ -48,7 +55,7 @@
 <div class="titleArt"><div class="server rise">ARIZONA ROLE PLAY</div>
 <h1><span>Пожарный</span> <span>департамент</span></h1>
 <div class="script rise" lang="en">Saint Rose</div></div>
-<div class="actions rise"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><button class="trailer" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span>Трейлер</button></div>
+<div class="actions rise"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><a class="trailer ride" href="#dispatch"><svg class="icon"><use href="#pad"/></svg>На вызов</a><button class="trailer cinema" aria-label="Смотреть трейлер" title="Смотреть трейлер" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></button></div>
 </div>
 <div class="wrap controls">
 <div class="pager"><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><div class="track" aria-live="polite"><b id="count">01</b><i><em></em></i>03</div></div>
@@ -62,6 +69,27 @@
 </div>
 <audio id="ambience" loop preload="none" src="assets/ambience.mp3"></audio>
 </section>
+<section class="block" id="dispatch"><div class="wrap">
+  <div class="label"><i class="bars"></i>Мини-игра • Сан-Фиерро</div>
+  <div class="section-top"><h2>Прими <em>вызов</em></h2><span id="clearCount" class="stamp">Пройдено 0 / 3</span></div>
+  <div class="station">
+    <div class="town">
+      <img src="assets/town.webp" loading="lazy" alt="Рисованная карта трёх районов Сан-Фиерро">
+      <svg viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true"><path id="roadTrace"/></svg>
+      <button class="pin" data-place="0" aria-label="Вызов в Калтон-Хайтс"><svg class="icon"><use href="#firemark"/></svg></button>
+      <button class="pin" data-place="1" aria-label="Вызов в Догерти"><svg class="icon"><use href="#firemark"/></svg></button>
+      <button class="pin" data-place="2" aria-label="Вызов в порту"><svg class="icon"><use href="#firemark"/></svg></button>
+      <span class="place-name">San Fierro</span>
+    </div>
+    <div class="callboard">
+      <div class="dispatch-title"><svg class="icon"><use href="#radioIcon"/></svg> Диспетчерская FD</div>
+      <div id="missions"></div>
+      <div class="brief" aria-live="polite"><p id="orders"></p><span id="bestTime"></span></div>
+      <button class="primary" id="acceptCall"><svg class="icon"><use href="#play"/></svg>Выехать</button>
+    </div>
+  </div>
+  <p class="note">Это тренировка на сайте. Рекорды и нашивки остаются в твоём браузере.</p>
+</div></section>
 <section class="wrap block" id="service">
 <div class="label"><i class="bars"></i>Служба в департаменте</div>
 <h2>Будни <em>FD</em></h2>
@@ -75,18 +103,109 @@
 <a class="source" href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026" target="_blank" rel="noopener">Обновление Arizona RP от 01.11.2026</a>
 </div></div>
 </section>
-<section class="block" id="gallery"><div class="wrap">
-<div class="label"><i class="bars"></i>Арты департамента</div>
-<h2>За <em>кадром</em></h2>
-<div class="shots"><button data-shot="0"><img loading="lazy" src="assets/shot0.webp" alt=""><span>На связи<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button><button data-shot="1"><img loading="lazy" src="assets/shot1.webp" alt=""><span>В эпицентре<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button><button data-shot="2"><img loading="lazy" src="assets/shot2.webp" alt=""><span>Личный состав<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button></div>
+<section class="block mint" id="bonus"><div class="wrap">
+  <div class="label"><i class="bars"></i>Калькулятор проверок</div>
+  <h2>Сколько <em>заплатят?</em></h2>
+  <div class="twocol">
+    <div class="calc">
+      <div class="switches"><button data-rate="0" aria-pressed="true">Обычная</button><button data-rate="1" aria-pressed="false">Генеральная</button></div>
+      <div class="rangeLabel"><label for="crewSize">Участников</label><output id="people" for="crewSize"></output></div>
+      <input type="range" min="2" max="5" value="3" id="crewSize">
+      <div class="rangeLabel"><label for="points">Проверено точек</label><input id="points" class="cashInput" type="number" min="1" max="9999" value="4" inputmode="numeric"></div>
+      <p class="note" id="rateRule"></p>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="receiptTop"><img src="assets/crest.svg" alt="" width="44"> Saint Rose FD</div>
+      <div><span>За одну точку</span><strong id="per"></strong></div>
+      <div><span>Всего начислено</span><strong id="gross"></strong></div>
+      <div><span>В казну фракции</span><strong id="tax"></strong></div>
+      <div class="net"><small>После отчисления 10%</small><output id="net"></output></div>
+    </div>
+  </div>
+  <p class="note">Расчёт по <a href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026" target="_blank" rel="noopener">обновлению от 01.11.2026</a>. Сумма за выбранные точки без доплат руководства. Как её делят между игроками, в описании не указано.</p>
 </div></section>
+<section class="block" id="academy"><div class="wrap">
+  <div class="label"><i class="bars"></i>Академия Saint Rose</div>
+  <h2>Проверка <em>связи</em></h2>
+  <div class="classroom">
+    <div class="instructor"><img loading="lazy" src="assets/academy.webp" alt="Инструктор на фоне пожарной машины"><span>Учебная часть</span></div>
+    <div class="exams">
+      <article><span class="eyebrow">10 вопросов • Знание игры</span><h3>Зачёт по FD</h3><p>Кто может начать проверку? Когда установят сигнализацию? Ответь правильно хотя бы на восемь вопросов и получи нашивку.</p><button class="primary" data-test="exam">Начать зачёт</button><small id="examRecord"></small></article>
+      <article><span class="eyebrow">5 ситуаций • Твой стиль игры</span><h3>Кто ты в расчёте?</h3><p>Распредели роли, разберись с накладкой на выезде и узнай, какая роль тебе подходит.</p><button class="outlined" data-test="role">Подобрать роль</button><small id="roleRecord"></small></article>
+    </div>
+  </div>
+  <div class="simline">
+    <div><h3>Запомни сигнал</h3><p>Повтори последовательность кнопок на пульте. Дойди до пятого раунда, чтобы забрать нашивку связиста.</p></div>
+    <button class="outlined" id="openSignal">Тренировка памяти</button>
+  </div>
+</div></section>
+<section class="block dossier" id="profile"><div class="wrap">
+  <div class="label"><i class="bars"></i>Клуб игроков FD</div>
+  <h2>Личное <em>дело</em></h2>
+  <div class="twocol card-maker">
+    <div>
+      <div class="badges-head"><label for="nickname">Ник персонажа</label><button id="generateName" class="smallbtn">Случайный ник</button></div>
+      <input id="nickname" maxlength="24" autocomplete="off" placeholder="Имя_Фамилия" spellcheck="false">
+      <div class="avatars" aria-label="Выбор портрета"></div>
+      <p class="note">Пройди <a href="#academy">тест на роль</a>, чтобы добавить специальность. Карточка сувенирная и не подтверждает ранг в игре.</p>
+    </div>
+    <div class="card-shell"><img width="1120" height="664" id="playerCard" alt="Персональная карточка игрока">
+      <a id="saveCard" download="Saint-Rose-FD.png" class="primary"><svg class="icon"><use href="#download"/></svg>Скачать карточку</a><p class="save-hint">На телефоне можно зажать карточку и сохранить её в фото.</p>
+    </div>
+  </div>
+  <div class="badges-head"><h3>Твои нашивки</h3><strong id="earned"></strong></div>
+  <div id="badges"></div>
+  <p id="storeMessage" class="note">Всё сохраняется только в этом браузере. Вход в игровой аккаунт не нужен.</p>
+</div></section>
+<section class="block" id="quests"><div class="wrap">
+  <div class="label"><i class="bars"></i>Квесты Калеба</div>
+  <h2>Путь к <em>легенде</em></h2>
+  <p class="lead">Возьми задания у Калеба на базе. Впиши свой прогресс из игры, а после выезда нажимай «+1». Обе награды защищают от огня и дыма.</p>
+  <div class="questgrid"></div>
+</div></section>
+<section class="block" id="gallery"><div class="wrap">
+<div class="label"><i class="bars"></i>Арты и обои</div>
+<h2>За <em>кадром</em></h2><div class="choices filters"><button data-filter="crew" aria-pressed="true">Департамент</button><button data-filter="city" aria-pressed="false">Сан-Фиерро</button></div>
+<div class="shots"><button data-shot="0"><img loading="lazy" src="assets/shot0.webp" alt=""><span>На связи<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button><button data-shot="1"><img loading="lazy" src="assets/shot1.webp" alt=""><span>В эпицентре<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button><button data-shot="2"><img loading="lazy" src="assets/shot2.webp" alt=""><span>Личный состав<svg class="icon " aria-hidden="true"><use href="#zoom"/></svg></span></button><button hidden data-shot="3"><img loading="lazy" src="assets/hills.webp" alt=""><span>Калтон-Хайтс<svg class="icon"><use href="#zoom"/></svg></span></button><button hidden data-shot="4"><img loading="lazy" src="assets/garage.webp" alt=""><span>Догерти<svg class="icon"><use href="#zoom"/></svg></span></button><button hidden data-shot="5"><img loading="lazy" src="assets/port.webp" alt=""><span>Истер-Бейсин<svg class="icon"><use href="#zoom"/></svg></span></button></div>
+</div></section>
+<section class="wrap block" id="air">
+  <div class="label"><i class="bars"></i>Шпаргалка для RP</div>
+  <h2>Выход <em>в эфир</em></h2>
+  <div class="twocol">
+    <div><h3>Собери свой доклад</h3><p class="note">Примеры для игры. Сверь формат рации с правилами своего состава.</p>
+    <div class="choices" id="phases"></div>
+    <div class="fieldpair"><label>Позывной<input id="callSign" value="Первый" maxlength="24"></label><label>Район<input id="zone" value="Догерти" maxlength="32"></label></div></div>
+    <div class="radio-box"><div class="dispatch-title"><svg class="icon"><use href="#radioIcon"/></svg> Saint Rose • FD</div><p id="reportText"></p><button id="copyReport" class="outlined">Скопировать доклад</button></div>
+  </div>
+</section>
 <section class="wrap block" id="faq">
 <div><div class="label"><i class="bars"></i>Частые вопросы</div><h2>О <em>службе</em></h2></div>
 <div><details><summary>Где узнать о наборе на Saint Rose?</summary><p>Открой <a href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer">форум Arizona RP</a>, выбери Saint Rose и найди тему пожарного департамента в разделе государственных организаций. Даты и условия набора публикует руководство сервера.</p></details><details><summary>Где найти базу пожарных?</summary><p>База находится в Сан-Фиерро. Рядом с ней круглосуточно работает палатка, где можно заказать пожарную сигнализацию.</p></details><details><summary>Кто собирает генеральную проверку?</summary><p>Сотрудник с восьмого ранга может назначить проверку одного из 20 объектов и собрать от 10 до 50 участников. Ранг допуска зависит от настроек конкретного выезда.</p></details><details><summary>Как рассчитывается премия за точку?</summary><p>На обычной проверке базовая сумма составляет $500 000 плюс $200 000 за каждого участника. На генеральной — $1 000 000 плюс $50 000 за участника. Десять процентов премии уходит на баланс фракции.</p></details></div>
 </section>
 <section class="joinBanner"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="callout"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button></div></section>
 </main>
-<footer class="wrap"><a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a><p>Сайт игроков Saint Rose • Arizona RP<br>Карта и сообщения рации — стилизация под SA-MP.</p><a href="assets/licenses.txt" target="_blank">Лицензии</a><a href="#home">Наверх</a></footer>
+<footer class="wrap"><a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a><p>Сайт игроков Saint Rose • Arizona RP<br><a href="#air">Шпаргалка для рации</a> • <a href="#profile">Личное дело</a><br>Карта и сообщения рации — стилизация под SA-MP.</p><a href="assets/licenses.txt" target="_blank">Лицензии</a><a href="#home">Наверх</a></footer>
+<dialog id="drill" aria-labelledby="drillTitle">
+  <button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button>
+  <div class="label"><i class="bars"></i><span id="drillLabel"></span></div>
+  <div class="meter"><i></i></div>
+  <div id="drillBody" aria-live="polite"></div>
+</dialog>
+<dialog id="arcade" aria-labelledby="incident">
+  <div class="gamebar">
+    <div><span class="eyebrow">Учебный выезд</span><h3 id="incident"></h3></div>
+    <button id="freeze" class="outlined">Пауза</button>
+    <button class="circle close" aria-label="Закрыть выезд"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <div class="playfield">
+    <img id="sceneArt" alt="">
+    <div id="targets"></div>
+    <canvas id="water" aria-hidden="true"></canvas>
+    <div id="curtain"><div><h3 id="headline"></h3><p id="instructions"></p><div id="playButtons"></div></div></div>
+  </div>
+  <div class="gamebar status"><span id="clock"></span><span id="hits"></span><span id="record"></span></div>
+</dialog>
+<div id="toast" role="status"></div>
 <dialog id="callout" aria-labelledby="call-title">
   <div class="call-stage">
     <div class="call-art" aria-hidden="true">
@@ -112,7 +231,7 @@
 <div class="label"><i class="bars"></i>Saint Rose</div>
 <h2 id="jt">Как <em>вступить в FD</em></h2>
 <ol><li><b>Найди объявление о наборе</b><p>На форуме Arizona RP выбери сервер Saint Rose и открой раздел пожарного департамента.</p></li><li><b>Сверь требования</b><p>Проверь, открыт ли набор, какие нужны документы персонажа и где проходит собеседование.</p></li><li><b>Подготовься к собеседованию</b><p>Продумай, почему твой персонаж хочет служить и как он будет работать в команде. Если нужна заявка, используй образец из темы набора.</p></li></ol>
-<a class="primary" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Открыть форум Arizona RP</a></dialog>
+<a class="prepare" href="#academy">Пройти тренировку перед собеседованием</a><a class="primary" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Открыть форум Arizona RP</a></dialog>
 <dialog id="movie" aria-label="Трейлер департамента"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="assets/watch.webp" src="assets/trailer.mp4" aria-label="Видеомонтаж иллюстраций под музыку"></video></dialog>
-<dialog id="viewer" aria-label="Просмотр иллюстраций"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button><img alt=""><div><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><span aria-live="polite"></span></div></dialog>
+<dialog id="viewer" aria-label="Просмотр иллюстраций"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button><img alt=""><div><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><span aria-live="polite"></span><a id="wallpaper" title="Скачать арт" aria-label="Скачать арт" download><svg class="icon"><use href="#download"/></svg></a></div></dialog>
 </body></html>
