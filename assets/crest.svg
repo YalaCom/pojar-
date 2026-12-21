@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<path id="cross" d="M32 9 Q60 -1 88 9 L81 29 91 39 111 32 Q121 60 111 88 L91 81 81 91 88 111 Q60 121 32 111 L39 91 29 81 9 88 Q-1 60 9 32 L29 39 39 29Z"/>
+<g id="lines" stroke="#fff4e8" fill="none" stroke-width="2.5"><path d="M39 22 Q60 15 81 22 M12 46V74 M20 47V73 M14 50H19M14 57H19M14 64H19M14 71H19M100 48V71 M96 53H105V67H96Z M95 48H106 M95 72H106 M39 98 Q60 105 81 98"/><path d="M20 20L97 97M100 20L23 97" stroke-width="5"/><path d="M11 28l15-17 8 7-15 17ZM109 28l-15-17-8 7 15 17Z" fill="#ff4925"/></g>
+</defs>
+<use href="#cross" fill="#ec3417" stroke="#ff4d26" stroke-width="5"/>
+<use href="#cross" fill="#161617" stroke="#fff4e8" stroke-width="2.8" transform="translate(6 6) scale(.9)"/>
+<use href="#lines"/>
+<circle cx="60" cy="60" r="32" fill="#131313" stroke="#ff4420" stroke-width="5"/>
+<circle cx="60" cy="60" r="28" fill="none" stroke="#fff4e8" stroke-width="2"/>
+<path fill="#ff4822" d="M56 82C32 77 40 56 50 51Q48 60 53 60C50 50 65 44 59 36Q74 44 68 60Q74 57 74 51C83 65 79 78 65 82Z"/>
+<path fill="#fff6ec" d="M62 57C63 67 52 67 54 77Q55 82 62 82Q74 78 62 57Z"/></svg>

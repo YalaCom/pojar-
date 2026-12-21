@@ -1,0 +1,169 @@
+'use strict';
+const $ = s => document.querySelector(s);
+const all = s => [...document.querySelectorAll(s)];
+const hero = $('#home'), header = $('header'), menu = $('#menu');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let motion = !reduced.matches, inView = true;
+const movie = $('#movie video'), fire = $('.fire'), ambience = $('#ambience');
+const scenes = all('.scene'), shots = all('[data-shot]');
+const viewer = $('#viewer');
+let scene = 0, photo = 0;
+function enter(elements, offset=22) {
+  if (motion && window.anime) anime({targets:elements,translateY:[offset,0],opacity:[0,1],duration:750,delay:anime.stagger(95),easing:'easeOutCubic'});
+}
+enter(all('.intro .rise, h1, .controls'));
+const onScreen = new IntersectionObserver(items => {
+  for (const i of items) {
+    if(i.target === hero) {inView=i.isIntersecting; sync();}
+    else if(i.isIntersecting) {enter(i.target.children,34);onScreen.unobserve(i.target);}
+  }
+});
+all('.block,.shots,.joinBanner').forEach(el=>onScreen.observe(el));
+
+function toggleMenu(show) {
+  header.classList.toggle('open',show);
+  menu.setAttribute('aria-expanded',String(show));
+}
+menu.onclick=()=>toggleMenu(!header.classList.contains('open'));
+document.addEventListener('click',e=>{ if(!menu.contains(e.target))toggleMenu(false) });
+const nav=all('nav a');
+function handleScroll(){
+  header.classList.toggle('solid',scrollY>35);
+  const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop() || nav[0];
+  nav.forEach(a=>a.classList.toggle('active',a===current));
+}
+addEventListener('scroll',handleScroll,{passive:true});
+handleScroll();
+function switchScene(step){
+  scene=(scene+step+scenes.length)%scenes.length;
+  scenes.forEach((s,i)=>s.classList.toggle('current',i===scene));
+  $('#count').textContent='0'+(scene+1);
+  $('.track em').style.width=((scene+1)*100/scenes.length)+'%';
+  enter([$('#count')],8);
+  if(motion)burst();
+}
+function showPhoto(n){
+  photo=(n+shots.length)%shots.length;
+  const shot=shots[photo], image=$('#viewer img');
+  image.src=shot.querySelector('img').src;
+  image.alt=shot.textContent;
+  $('#viewer span').textContent=shot.textContent;
+  enter([image],10);
+}
+function arrows(area, move){
+  area.querySelector('.prev').onclick=()=>move(-1);
+  area.querySelector('.next').onclick=()=>move(1);
+  let start;
+  area.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+  area.addEventListener('touchend',e=>{
+    if(!start)return;
+    const touch=e.changedTouches[0], dx=start.clientX-touch.clientX;
+    if(Math.abs(dx)>55 && Math.abs(dx)>1.6*Math.abs(start.clientY-touch.clientY))move(Math.sign(dx));
+    start=null;
+  },{passive:true});
+}
+arrows(hero,switchScene);
+arrows(viewer,d=>showPhoto(photo+d));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')toggleMenu(false);
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  const d=e.key==='ArrowRight'?1:-1;
+  if(viewer.open)showPhoto(photo+d);
+  else if(!$('dialog[open]')&&scrollY<hero.offsetHeight*.6)switchScene(d);
+});
+function openDialog(el){
+  el.showModal();
+  sync();
+  if(el.id==='movie')movie.play().catch(()=>{});
+  if(motion&&window.anime)anime({targets:el,opacity:[0,1],scale:[.97,1],duration:280,easing:'easeOutQuad'});
+}
+shots.forEach((b,i)=>b.onclick=()=>{showPhoto(i);openDialog(viewer)});
+all('[data-open]').forEach(b=>b.onclick=()=>openDialog($('#'+b.dataset.open)));
+all('dialog').forEach(el=>{
+  el.querySelector('.close').onclick=()=>el.close();
+  el.onclick=e=>{
+    const rect=el.getBoundingClientRect();
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)el.close();
+  };
+  el.onclose=()=>{
+    if(el.id==='movie'){movie.pause();movie.currentTime=0;}
+    sync();
+  };
+});
+const jobArt=[['crew','Расчёт тушит пожар у склада'],['engine','Пожарная машина в пути'],['shot0','Снаряжение в департаменте'],['watch','Пожарный в шлеме']];
+all('.duties details').forEach((el,i)=>el.ontoggle=()=>{
+  if(!el.open)return;
+  const pic=$('.feature img');
+  pic.src='assets/'+jobArt[i][0]+'.webp';pic.alt=jobArt[i][1];
+  if(motion&&window.anime){anime.remove(pic);anime({targets:pic,opacity:[.5,1],scale:[1.08,1],duration:650,easing:'easeOutCubic'})}
+});
+
+// Sparks use a small pre-rendered glow and a hot core. The plume drifts with the pointer.
+const canvas=$('#sparks'), ctx=canvas.getContext('2d');
+const ember=document.createElement('canvas');
+ember.width=ember.height=42;
+const ec=ember.getContext('2d'),fade=ec.createRadialGradient(21,21,0,21,21,21);
+fade.addColorStop(0,'#ffb537');fade.addColorStop(.14,'#ff6212b0');fade.addColorStop(1,'#ff340000');
+ec.fillStyle=fade;ec.fillRect(0,0,42,42);
+let W,H,wind=0,target=0,particles=[],frame=0,last=0;
+function spark(seed=false){
+  const z=Math.random()**3;
+  return {x:Math.random()*W*1.35,y:seed?Math.random()*H:H+15,
+    v:24+z*98+Math.random()*40,r:.4+z*1.45,a:Math.random()*6.28,life:Math.random()*8};
+}
+function resize(){
+  W=hero.clientWidth;H=hero.clientHeight;
+  const d=Math.min(devicePixelRatio,1.5);
+  canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  particles=Array.from({length:Math.min(180,Math.floor(W*.12)+36)},()=>spark(true));
+}
+function burst(){
+  for(let i=0;i<42;i++)particles.push({...spark(),v:120+Math.random()*240,fast:true,x:W*(.54+Math.random()*.6)});
+}
+function draw(t){
+  frame=requestAnimationFrame(draw);
+  if(t-last<24)return;
+  const dt=Math.min(.06,(t-last)*.001);last=t;
+  wind+=(target-wind)*dt*3;
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.life+=dt; p.a+=dt*2;
+    const vx=-.42+wind*.55+.33*Math.sin(p.a);
+    p.x+=dt*vx*p.v;p.y-=p.v*dt;
+    if(p.y<0||p.x<-30){if(p.fast)particles.splice(i,1);else particles[i]=spark();continue;}
+    const r=p.r;
+    ctx.globalAlpha=Math.max(0,Math.min(1,p.y/120))*(.6+.38*Math.sin(p.life*4))*(p.x<W*.47?.57:1);
+    ctx.drawImage(ember,p.x-r*6,p.y-r*6,r*12,r*12);
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+vx*r*r*2,p.y-r*r*2);
+    ctx.strokeStyle=r>1.3?'#ff8b38':'#ff6114';ctx.lineWidth=r;ctx.stroke();
+  }
+}
+hero.addEventListener('pointermove',e=>{target=(e.clientX/W-.5)*2});
+hero.addEventListener('pointerleave',()=>target=0);
+new ResizeObserver(resize).observe(hero);
+resize();
+let sound=false;
+ambience.volume=.55;
+function sync(){
+  const visible=inView&&!document.hidden&&!$('dialog[open]');
+  document.body.classList.toggle('still',!motion);
+  const control=$('#motion');
+  control.setAttribute('aria-label',motion?'Остановить анимацию':'Включить анимацию');
+  control.querySelector('use').setAttribute('href',motion?'#pause':'#play');
+  if(motion&&visible){
+    if(!frame)frame=requestAnimationFrame(draw);
+    fire.muted=true;fire.play().catch(()=>{});
+  }else{
+    cancelAnimationFrame(frame);frame=0;fire.pause();
+  }
+  $('#sound').setAttribute('aria-pressed',String(sound));
+  $('#soundText').textContent=sound?'Звук вкл':'Звук выкл';
+  if(sound&&visible)ambience.play().catch(()=>{if(sound&&!ambience.paused)return;sound=false;$('#sound').setAttribute('aria-pressed','false');$('#soundText').textContent='Звук выкл'});
+  else ambience.pause();
+}
+$('#motion').onclick=()=>{motion=!motion;sync()};
+$('#sound').onclick=()=>{sound=!sound;sync()};
+reduced.addEventListener('change',()=>{motion=!reduced.matches;sync()});
+document.addEventListener('visibilitychange',sync);
+onScreen.observe(hero);sync();
