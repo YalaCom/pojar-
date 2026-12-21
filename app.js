@@ -82,6 +82,7 @@ document.addEventListener('keydown',e=>{
   else if(!$('dialog[open]')&&scrollY<hero.offsetHeight*.6)switchScene(d);
 });
 function openDialog(el){
+  rememberWelcome();
   el.showModal();
   sync();
   if(el.id==='movie')movie.play().catch(()=>{});
@@ -178,3 +179,42 @@ $('#sound').onclick=()=>{sound=!sound;sync()};
 reduced.addEventListener('change',()=>{motion=!reduced.matches;sync()});
 document.addEventListener('visibilitychange',sync);
 onScreen.observe(hero);sync();
+
+// A single welcome per tab. The lower recruitment banner can replay it.
+const invitation = $('#callout');
+const inviteKey = 'srfd.welcome.v1';
+let welcomeTimer;
+function welcomeSeen() {
+  try { return sessionStorage.getItem(inviteKey) === 'shown'; }
+  catch { return false; }
+}
+function rememberWelcome() {
+  clearTimeout(welcomeTimer);
+  try { sessionStorage.setItem(inviteKey, 'shown'); } catch {}
+}
+function showWelcome(manual = false) {
+  if ($('dialog[open]')) return;
+  if (!manual && (welcomeSeen() || document.hidden || scrollY > 60 ||
+      header.classList.contains('open') || document.activeElement !== document.body)) return;
+  openDialog(invitation);
+}
+function routeWelcome() {
+  if (location.hash !== '#invite') return false;
+  showWelcome(true);
+  return true;
+}
+$('#say-yes').onclick = () => {
+  invitation.close();
+  openDialog($('#join'));
+};
+$('#maybe-later').onclick = () => invitation.close();
+invitation.addEventListener('close', () => {
+  if (location.hash === '#invite') history.replaceState(null, '', location.pathname + location.search);
+});
+addEventListener('hashchange', routeWelcome);
+if (!routeWelcome() && !welcomeSeen() && (!location.hash || location.hash === '#home')) {
+  const ready = $('#callout img').decode().catch(() => {});
+  Promise.all([ready, document.fonts.ready]).then(() => {
+    if (!welcomeSeen()) welcomeTimer = setTimeout(() => showWelcome(), 2200);
+  });
+}

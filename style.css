@@ -340,3 +340,82 @@ h2{font-family:Russo,sans-serif;font-weight:400;line-height:.98;font-size:clamp(
   .comms p{max-width:260px}
   .pager{left:55%}
 }
+
+/* The invitation stays transparent around the character and speech bubble. */
+#callout{
+  border:none;background:transparent;padding:0;box-shadow:none;
+  width:min(94vw,980px,155svh);max-height:96svh;overflow:visible;
+  color:var(--ink);border-radius:0;
+}
+#callout::backdrop{background:rgba(9,7,10,.72);backdrop-filter:blur(7px) saturate(.72)}
+.call-stage{position:relative;isolation:isolate;aspect-ratio:1.75;container-type:inline-size}
+.call-art{position:absolute;inset:1% auto 0 0;width:46%;pointer-events:none}
+.call-art img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 0 #090809) drop-shadow(0 10px 24px #10090688);clip-path:polygon(0 0,100% 0,100% 95%,0 100%)}
+.call-flash{position:absolute;inset:1% -12% 0 -7%;background:radial-gradient(circle at center,#ffe368,#ff981a 66%,#f03813 86%);clip-path:polygon(47% 20%,63% 1%,62% 24%,87% 8%,78% 29%,99% 22%,83% 42%,100% 51%,83% 56%,94% 75%,76% 68%,83% 92%,60% 79%,51% 99%,38% 79%,9% 92%,21% 68%,0 69%,16% 53%,1% 40%,24% 40%,14% 11%,36% 24%,34% 4%)}
+.call-bubble{
+  position:absolute;z-index:1;right:2%;width:54%;top:50%;
+  --turn:-3deg;transform:translateY(-46%) rotate(var(--turn));transform-origin:20% center;
+  background:radial-gradient(#dab4775c .85px,transparent 1px) 0 0/6px 6px,var(--paper);
+  border:clamp(4px,.67cqw,7px) solid #090809;border-radius:4cqw 4cqw 4cqw 1cqw;
+  padding:5.7cqw 3.2cqw 3.4cqw;box-shadow:.65cqw 1.03cqw 0 #090809;
+}
+.call-bubble:before,.call-bubble:after{content:'';position:absolute;top:17%;right:99.6%;width:10cqw;height:7.6cqw;background:#090809;clip-path:polygon(0 0,100% 23%,100% 100%)}
+.call-bubble:after{background:var(--paper);right:99%;top:21%;width:7.5cqw;height:5.2cqw}
+.call-flag{
+  position:absolute;top:0;left:8%;transform:translateY(-48%) rotate(-2deg);
+  display:flex;align-items:center;gap:.45em;padding:.35em .8em;
+  color:#fff9ed;background:#df341c;border:solid #0d0b0c;border-width:clamp(3px,.44cqw,5px);border-radius:5px;
+  font:400 2.2cqw/1 Russo,sans-serif;letter-spacing:.065em;box-shadow:.14em .16em #090909;
+}
+.call-flag:after{content:'';width:1.8em;height:1em;background:repeating-linear-gradient(-60deg,#100e0e 0 .24em,transparent .25em .48em)}
+.call-flag svg{width:1.15em;height:1.15em}
+#call-title{font:400 7.45cqw/1 Russo,sans-serif;text-align:center;letter-spacing:-.052em;white-space:nowrap;margin:0 0 2.35cqw}
+#call-title span{color:#df341c}
+.call-choices{display:flex;align-items:stretch;gap:1.2cqw}
+.call-choices button{
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  min-height:max(46px,6.45cqw);border:.36cqw solid #0e0b0c;border-radius:.75cqw;
+  box-shadow:.22cqw .38cqw 0 #0e0b0c;color:#100e10;
+}
+#say-yes{width:34%;background:var(--gold);font:400 2.45cqw/1 Russo,sans-serif;text-transform:uppercase}
+#say-yes svg{width:1em;height:1.12em}
+#maybe-later{flex:1;background:#fff9ea;font:650 max(14px,1.77cqw)/1.18 Golos,Arial,sans-serif;padding:.5em .35em}
+.call-choices button:hover{translate:0 -3px;box-shadow:.25cqw .66cqw 0 #090909}
+#say-yes:hover{background:#ffcf5d}
+#maybe-later:hover{background:#f9e3bd}
+.call-choices button:active{translate:0 3px;box-shadow:none}
+.call-choices button:focus-visible{outline:3px solid #bb331a;outline-offset:5px}
+.call-close{top:10%;right:1%;display:grid;place-items:center;width:44px;height:44px;background:#100e10;color:white;border:2px solid #fff4dc;border-radius:50%}
+.call-close:hover{color:#100e10;background:var(--gold)}
+.call-close .icon{stroke-width:2.4}
+@media (max-width:730px) and (orientation:portrait),(max-aspect-ratio:4/5){
+  #callout{width:min(94vw,54svh,490px)}
+  .call-stage{aspect-ratio:.63}
+  .call-art{inset:0 auto auto 6%;width:88%;height:68%}
+  .call-flash{inset:1% -6% 0}
+  .call-bubble{top:auto;bottom:2.2%;width:96%;right:2%;padding:10.4cqw 4.5cqw 6.5cqw;transform:rotate(-2deg);border-radius:6cqw 6cqw 6cqw 2cqw;box-shadow:1cqw 1.6cqw #090809}
+  .call-bubble:before,.call-bubble:after{width:17cqw;height:14cqw;top:auto;bottom:99%;right:17%;clip-path:polygon(0 0,100% 100%,19% 100%)}
+  .call-bubble:after{width:12cqw;height:10cqw;right:20.3%;bottom:98%}
+  .call-flag{font-size:4.6cqw}
+  #call-title{font-size:13.6cqw;margin-bottom:4cqw}
+  .call-choices{gap:2.6cqw}
+  .call-choices button{min-height:max(47px,14cqw);border:3px solid #0e0b0c;border-radius:1.6cqw;box-shadow:.5cqw .85cqw #090909}
+  #say-yes{width:34%;font-size:5.2cqw}
+  #maybe-later{font-size:clamp(14px,4cqw,18px)}
+  .call-close{top:1%;right:2%}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .call-close{top:0;right:1%;width:36px;height:36px}
+  .call-choices button{border-width:2px;min-height:40px}
+  #maybe-later{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.still) #callout[open] .call-art img{animation:crewEntrance .52s cubic-bezier(.16,.88,.34,1.17) both}
+  body:not(.still) #callout[open] .call-flash{animation:crewFlash .48s .12s ease-out both}
+  body:not(.still) #callout[open] .call-bubble{animation:crewSpeak .42s .22s cubic-bezier(.17,.8,.3,1.26) both}
+  body:not(.still) #callout[open] .call-flag{animation:crewStamp .32s .5s ease-out both}
+}
+@keyframes crewEntrance{from{opacity:0;translate:-7% 14%;rotate:-5deg}to{opacity:1;translate:0;rotate:0deg}}
+@keyframes crewFlash{from{scale:.5;rotate:-20deg;opacity:0}to{scale:1;rotate:0deg;opacity:1}}
+@keyframes crewSpeak{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes crewStamp{from{scale:1.52;opacity:0}65%{scale:.95;opacity:1}to{scale:1;opacity:1}}

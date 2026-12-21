@@ -84,9 +84,30 @@
 <div><div class="label"><i class="bars"></i>Частые вопросы</div><h2>О <em>службе</em></h2></div>
 <div><details><summary>Где узнать о наборе на Saint Rose?</summary><p>Открой <a href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer">форум Arizona RP</a>, выбери Saint Rose и найди тему пожарного департамента в разделе государственных организаций. Даты и условия набора публикует руководство сервера.</p></details><details><summary>Где найти базу пожарных?</summary><p>База находится в Сан-Фиерро. Рядом с ней круглосуточно работает палатка, где можно заказать пожарную сигнализацию.</p></details><details><summary>Кто собирает генеральную проверку?</summary><p>Сотрудник с восьмого ранга может назначить проверку одного из 20 объектов и собрать от 10 до 50 участников. Ранг допуска зависит от настроек конкретного выезда.</p></details><details><summary>Как рассчитывается премия за точку?</summary><p>На обычной проверке базовая сумма составляет $500 000 плюс $200 000 за каждого участника. На генеральной — $1 000 000 плюс $50 000 за участника. Десять процентов премии уходит на баланс фракции.</p></details></div>
 </section>
-<section class="joinBanner"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button></div></section>
+<section class="joinBanner"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="callout"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button></div></section>
 </main>
 <footer class="wrap"><a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a><p>Сайт игроков Saint Rose • Arizona RP<br>Карта и сообщения рации — стилизация под SA-MP.</p><a href="assets/licenses.txt" target="_blank">Лицензии</a><a href="#home">Наверх</a></footer>
+<dialog id="callout" aria-labelledby="call-title">
+  <div class="call-stage">
+    <div class="call-art" aria-hidden="true">
+      <div class="call-flash"></div>
+      <img src="assets/recruit.webp" alt="" draggable="false" decoding="async">
+    </div>
+    <div class="call-bubble">
+      <div class="call-flag" aria-hidden="true">
+        <svg viewBox="0 0 32 30"><path fill="#fff6e3" d="M14 3Q16 0 18 3L31 26Q32 29 28 29H4Q0 29 1 26Z"/><path d="M16 11v7m0 5v.1" stroke="#131116" stroke-width="3.6" stroke-linecap="round"/></svg>WARNING
+      </div>
+      <h2 id="call-title">Газ к нам<span>?</span></h2>
+      <div class="call-choices">
+        <button id="say-yes" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 25 30" fill="currentColor"><path d="M12 0C14 9 2 10 5 18Q1 16 2 12C-4 23 5 30 12 30Q6 26 12 18Q12 22 15 23Q17 22 16 19Q20 25 15 30C27 26 27 14 21 9Q22 14 18 16C21 9 17 4 12 0Z"/></svg>Газ
+        </button>
+        <button id="maybe-later">Пока присматриваюсь</button>
+      </div>
+    </div>
+    <button class="close call-close" aria-label="Закрыть приглашение"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+</dialog>
 <dialog id="join" aria-labelledby="jt"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button>
 <div class="label"><i class="bars"></i>Saint Rose</div>
 <h2 id="jt">Как <em>вступить в FD</em></h2>
