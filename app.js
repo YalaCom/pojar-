@@ -1,7 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
-const hero = $('#home'), header = $('header'), menu = $('#menu');
+const hero = $('#home');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let motion = !reduced.matches, inView = true;
 const movie = $('#movie video'), fire = $('.fire'), ambience = $('#ambience');
@@ -14,26 +14,12 @@ function enter(elements, offset=22) {
 enter(all('.intro .rise, h1, .controls'));
 const onScreen = new IntersectionObserver(items => {
   for (const i of items) {
-    if(i.target === hero) {inView=i.isIntersecting; sync();}
-    else if(i.isIntersecting) {enter(i.target.children,34);onScreen.unobserve(i.target);}
+    if(i.target === hero) {inView=i.isIntersecting && !hero.hidden; sync();}
   }
 });
-all('.block,.shots,.joinBanner').forEach(el=>onScreen.observe(el));
 
-function toggleMenu(show) {
-  header.classList.toggle('open',show);
-  menu.setAttribute('aria-expanded',String(show));
-}
-menu.onclick=()=>toggleMenu(!header.classList.contains('open'));
-document.addEventListener('click',e=>{ if(!menu.contains(e.target))toggleMenu(false) });
-const nav=all('#links a');
-function handleScroll(){
-  header.classList.toggle('solid',scrollY>35);
-  const current=nav.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop() || nav[0];
-  nav.forEach(a=>a.classList.toggle('active',a===current));
-}
-addEventListener('scroll',handleScroll,{passive:true});
-handleScroll();
+
+
 const calls = [
   ['San Fierro','Первый расчёт, на выезд!',-5,-2],
   ['Doherty','Едем через Догерти. Дайте проезд!',-19,-11],
@@ -78,7 +64,6 @@ function arrows(area, move){
 arrows(hero,switchScene);
 arrows(viewer,d=>showPhoto(photo+d));
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')toggleMenu(false);
   if(e.target.matches('input,textarea'))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
   const d=e.key==='ArrowRight'?1:-1;
@@ -185,7 +170,7 @@ reduced.addEventListener('change',()=>{motion=!reduced.matches;sync()});
 document.addEventListener('visibilitychange',sync);
 onScreen.observe(hero);sync();
 
-// A single welcome per tab. The lower recruitment banner can replay it.
+// A single welcome per tab, replayable from the recruitment page.
 const invitation = $('#callout');
 const inviteKey = 'srfd.welcome.v1';
 let welcomeTimer;
@@ -200,7 +185,7 @@ function rememberWelcome() {
 function showWelcome(manual = false) {
   if ($('dialog[open]')) return;
   if (!manual && ((location.hash && location.hash!=='#home') || welcomeSeen() || document.hidden || scrollY > 60 ||
-      header.classList.contains('open') || document.activeElement !== document.body)) return;
+      document.activeElement !== document.body)) return;
   openDialog(invitation);
 }
 function routeWelcome() {
@@ -218,8 +203,8 @@ $('#maybe-later').onclick = () => invitation.close();
 invitation.addEventListener('close', () => {
   if (location.hash === '#invite') history.replaceState(null, '', location.pathname + location.search);
 });
-addEventListener('hashchange', routeWelcome);
-if (!routeWelcome() && !welcomeSeen() && (!location.hash || location.hash === '#home')) {
+
+if (!welcomeSeen() && (!location.hash || location.hash === '#home')) {
   const ready = $('#callout img').decode().catch(() => {});
   Promise.all([ready, document.fonts.ready]).then(() => {
     if (!welcomeSeen()) welcomeTimer = setTimeout(() => showWelcome(), 2200);
@@ -229,3 +214,60 @@ const chiefObserver=new IntersectionObserver(([entry])=>{
   entry.target.classList.toggle('on-air',entry.isIntersecting);
 });
 chiefObserver.observe($('#chief'));
+
+// One visible screen per URL. Keep the sections mounted to preserve edits and game state.
+(() => {
+  const pages = all('main > section');
+  const main = $('main');
+  const tabs = all('#links a');
+  const sub = $('#subnav');
+  const title = document.title;
+  const names = new Map([...tabs,...all('.directory a')].map(a=>[a.hash,a.querySelector('span')?.textContent || a.textContent]));
+  const groups = all('.directory article').map(card=>[...card.querySelectorAll('a')]);
+  if ('scrollRestoration' in history) history.scrollRestoration='manual';
+  function route(initial=false) {
+    const hash=location.hash;
+    const active=pages.find(p=>'#'+p.id===hash) || hero;
+    const key='#'+active.id;
+    if(hash && hash!=='#invite' && key!==hash)history.replaceState(null,'','#home');
+    all('dialog[open]').forEach(d=>d.close());
+    for(const p of pages)p.hidden=p!==active;
+    const group=groups.find(links=>links.some(a=>a.hash===key));
+    const tab=tabs.find(a=>a.hash===key) || tabs.find(a=>a.hash===(group===groups[0]?'#games':key==='#collection'||key==='#quests'?'#profile':'#sections'));
+    for(const a of tabs){
+      a.classList.toggle('active',a===tab);
+      if(a===tab)a.setAttribute('aria-current',a.hash===key?'page':'location');
+      else a.removeAttribute('aria-current');
+    }
+    const subLinks=(group||[]).map(a=>{
+      const copy=document.createElement('a');
+      copy.href=a.hash;copy.textContent=a.textContent;
+      if(a.hash===key)copy.setAttribute('aria-current','page');
+      return copy;
+    });
+    sub.firstElementChild.replaceChildren(...subLinks);
+    sub.hidden=!group;
+    main.dataset.page=active.id;
+    document.body.dataset.page=active.id;
+    document.title=active===hero?title:names.get(key)+' — Saint Rose FD';
+    inView=active===hero;
+    sync();
+    if(!initial){
+      active.tabIndex=-1;
+      active.focus({preventScroll:true});
+      if(motion)active.animate([{opacity:.55,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'});
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    routeWelcome();
+  }
+  addEventListener('hashchange',()=>route());
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    if(a.hash===location.hash){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
+  route(true);
+})();

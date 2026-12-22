@@ -16,7 +16,7 @@ const medals=[
   ['Первый выезд','Заверши любой вызов','dispatch','firemark',()=>player.times.some(Boolean)],
   ['Весь город','Пройди все три вызова','dispatch','pad',()=>player.times.every(Boolean)],
   ['На отлично','Набери 8 из 10 на зачёте','academy','apply',()=>player.exam>=8],
-  ['Связист','Пройди 5 раундов памяти','academy','radioIcon',()=>player.signal>=5],
+  ['Связист','Пройди 5 раундов памяти','signal','radioIcon',()=>player.signal>=5],
   ['В команде','Подбери свою роль','academy','chat',()=>Boolean(player.role)]
 ];
 function unlocked(){return medals.filter(m=>m[4]())}

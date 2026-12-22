@@ -18,6 +18,8 @@
 <script defer src="arcade.js"></script>
 <link rel="stylesheet" href="league.css">
 <script defer src="league.js"></script>
+<link rel="stylesheet" href="assets/pages.css">
+<script defer src="assets/hills.js"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -33,17 +35,21 @@
 <symbol id="radioIcon" viewBox="0 0 24 24"><path d="M9 10v4m3-8v12m3-10v8M6 4a11 11 0 0 0 0 16M18 4a11 11 0 0 1 0 16"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M5 10v-1a7 7 0 0 1 14 0v1M3 15v6h18v-6M12 7v9m-4-4 4 4 4-4"/></symbol>
 <symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8C22 5 24 22 19 19l-4-3H9l-4 3C0 22 2 5 8 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></symbol>
+
+<symbol id="house" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></symbol>
+<symbol id="gridIcon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v4m-5 3h10l-2-3H9z"/></symbol>
+<symbol id="fileIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-6h5m-5 4h3"/></symbol>
 </defs></svg>
 <header>
 <div class="wrap bar">
 <a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a>
-<nav id="links" aria-label="Основное меню">
-<a href="#home">Главная</a><a class="leagueLink" href="#players">Игроки</a><a href="#dispatch">Выезды</a><a href="#chief">Начальник</a><a href="#service">Служба</a><a href="#bonus">Премии</a><a href="#academy">Академия</a><a href="#profile">Личное дело</a><a href="#quests">Квесты</a><a href="#gallery">Галерея</a><a href="#air">Рация</a><a href="#faq">Вопросы</a>
-</nav>
+<nav id="links" aria-label="Основное меню"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#house"/></svg><span>Главная</span></a><a href="#games"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg><span>Игры</span></a><a href="#players"><svg class="icon" aria-hidden="true"><use href="#cup"/></svg><span>Топ игроков</span><small>Топ</small></a><a href="#profile"><svg class="icon" aria-hidden="true"><use href="#fileIcon"/></svg><span>Личное дело</span><small>Профиль</small></a><a href="#sections"><svg class="icon" aria-hidden="true"><use href="#gridIcon"/></svg><span>Все разделы</span><small>Разделы</small></a></nav>
 <a class="forum" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Форум<span> Arizona RP</span></a>
-<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+
 </div></header>
 <main>
+<div id="subnav" role="navigation" aria-label="Связанные страницы" hidden><div class="wrap"></div></div>
 <section id="home" aria-label="Пожарный департамент">
 <div class="backdrop" aria-hidden="true">
 <div class="scenes">
@@ -57,7 +63,7 @@
 <div class="titleArt"><div class="server rise">ARIZONA ROLE PLAY</div>
 <h1><span>Пожарный</span> <span>департамент</span></h1>
 <div class="script rise" lang="en">Saint Rose</div></div>
-<div class="actions rise"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><a class="trailer ride" href="#dispatch"><svg class="icon"><use href="#pad"/></svg>На вызов</a><button class="trailer cinema" aria-label="Смотреть трейлер" title="Смотреть трейлер" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></button></div>
+<div class="actions rise"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><a class="trailer ride" href="#games"><svg class="icon"><use href="#pad"/></svg>Игры</a><button class="trailer cinema" aria-label="Смотреть трейлер" title="Смотреть трейлер" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></button></div>
 </div>
 <div class="wrap controls">
 <div class="pager"><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><div class="track" aria-live="polite"><b id="count">01</b><i><em></em></i>03</div></div>
@@ -71,6 +77,39 @@
 </div>
 <audio id="ambience" loop preload="none" src="assets/ambience.mp3"></audio>
 </section>
+
+<section class="block" id="sections"><div class="wrap">
+ <div class="label"><i class="bars"></i>Saint Rose • Fire Department</div>
+ <h2>Все <em>разделы</em></h2>
+ <div class="directory"><article><div class="category"><img loading="lazy" src="assets/engine.webp" alt=""><h3>Игры</h3></div><a href="#games">Все игры<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#dispatch">На вызов<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#hills">Горки<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#signal">Запомни сигнал<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img loading="lazy" src="assets/vault.webp" alt=""><h3>Игроки</h3></div><a href="#players">Топ игроков<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#profile">Личное дело<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#collection">Коллекция<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#quests">Квесты Калеба<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img loading="lazy" src="assets/chief.webp" alt=""><h3>Департамент</h3></div><a href="#chief">San Tequila<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#service">Будни FD<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#gallery">Галерея<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#recruit">Как вступить<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img loading="lazy" src="assets/academy.webp" alt=""><h3>Учебная часть</h3></div><a href="#academy">Академия<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#bonus">Премии<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#air">Рация<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#faq">Частые вопросы<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article></div>
+</div></section>
+<section class="block" id="games"><div class="wrap">
+ <div class="label"><i class="bars"></i>Saint Rose • Игровой зал</div>
+ <h2>Выбери <em>игру</em></h2>
+ <div class="game-shelf"><a class="game-tile" href="#dispatch"><img loading="lazy" src="assets/crew.webp" alt=""><div><span>Выезды • Топ месяца</span><h3>На вызов</h3><p>Выбери район и потуши все очаги на время.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
+<a class="game-tile" href="#hills"><img loading="lazy" src="assets/engine.webp" alt=""><div><span>Заезд • 1 км</span><h3>Горки</h3><p>Проведи машину по холмам и собери жетоны.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
+<a class="game-tile" href="#signal"><img loading="lazy" src="assets/shot0.webp" alt=""><div><span>Память • 5 раундов</span><h3>Запомни сигнал</h3><p>Повтори сигналы диспетчера и получи нашивку.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a></div>
+</div></section>
+<section class="block" id="signal"><div class="wrap">
+ <div class="label"><i class="bars"></i>Тренировка памяти</div>
+ <h2>Запомни <em>сигнал</em></h2>
+ <article class="signal-console"><div><h3>На связи</h3>
+ <p>Следи за кнопками на пульте и повторяй последовательность. Каждый раунд добавляет один сигнал. Пройди все пять и получи нашивку «Связист» в личном деле.</p>
+ <button class="primary" id="openSignal"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Начать</button></div></article>
+</div></section>
+<section class="block" id="hills"><div class="wrap">
+ <div class="section-top"><h2>Горки</h2><span class="stamp" id="hillBest">Рекорд — 0</span></div>
+ <div class="hill-stage">
+  <canvas id="highway" width="960" height="456" aria-label="Трасса с тремя полосами"></canvas>
+  <div class="instruments"><b id="metres">0 / 1000 м</b><b id="coins">Жетоны × 0</b><button id="hillPause" hidden>Пауза</button></div>
+  <div id="hillOverlay"><h3 id="hillTitle">Заезд по холмам</h3><p id="hillInfo">Меняй полосу стрелками или кнопками под трассой. Собирай жетоны и объезжай дорожные конусы. Одно касание конуса завершает заезд.</p><button class="primary" id="hillStart">Старт</button></div>
+ </div>
+ <div class="steer"><button aria-label="Перестроиться влево" disabled>←</button><button aria-label="Перестроиться вправо" disabled>→</button></div>
+ <p class="note">Каждый метр даёт 1 очко, жетон добавляет 50. Рекорд хранится в браузере. В <a href="#players">топ месяца</a> идут только <a href="#dispatch">выезды на вызов</a>.</p>
+</div></section>
 <section class="block" id="players"><div class="wrap">
  <div class="label"><i class="bars"></i>Saint Rose • Рейтинг сайта</div>
  <div class="section-top"><h2>Топ <em>сотрудников</em></h2><span class="stamp" id="seasonStamp">Текущий сезон</span></div>
@@ -185,10 +224,7 @@
       <article><span class="eyebrow">5 ситуаций • Твой стиль игры</span><h3>Кто ты в расчёте?</h3><p>Распредели роли, разберись с накладкой на выезде и узнай, какая роль тебе подходит.</p><button class="outlined" data-test="role">Подобрать роль</button><small id="roleRecord"></small></article>
     </div>
   </div>
-  <div class="simline">
-    <div><h3>Запомни сигнал</h3><p>Повтори последовательность кнопок на пульте. Дойди до пятого раунда, чтобы забрать нашивку связиста.</p></div>
-    <button class="outlined" id="openSignal">Тренировка памяти</button>
-  </div>
+  <a class="smallbtn signal-link" href="#signal">Тренировка памяти →</a>
 </div></section>
 <section class="block dossier" id="profile"><div class="wrap">
   <div class="label"><i class="bars"></i>Клуб игроков FD</div>
@@ -240,9 +276,9 @@
 <div><div class="label"><i class="bars"></i>Частые вопросы</div><h2>О <em>службе</em></h2></div>
 <div><details><summary>Где узнать о наборе на Saint Rose?</summary><p>Проверь объявления Saint Rose на <a target="_blank" rel="noopener noreferrer" href="https://forum.arizona-rp.com/">форуме Arizona RP</a> или уточни у руководства FD в игре. Регистрация в рейтинге сайта не даёт должность на сервере.</p></details><details><summary>Где найти базу пожарных?</summary><p>База находится в Сан-Фиерро. Рядом с ней круглосуточно работает палатка, где можно заказать пожарную сигнализацию.</p></details><details><summary>Кто собирает генеральную проверку?</summary><p>Генеральную проверку назначает руководство фракции. Оно выбирает объект и настраивает допуск участников. 12 ноября условия старта изменили. Смотри требования конкретной проверки в игре.</p></details><details><summary>Как рассчитывается премия за точку?</summary><p>По формуле от 1 ноября на обычной проверке базовая сумма составляет $500 000 плюс $200 000 за каждого участника. На генеральной — $1 000 000 плюс $50 000 за участника. Десять процентов премии уходит на баланс фракции.</p></details></div>
 </section>
-<section class="joinBanner"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="callout"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button></div></section>
+<section class="joinBanner" id="recruit"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Как вступить в FD</button><button class="outlined" data-open="callout">Приглашение FD</button></div></section>
 </main>
-<footer class="wrap"><a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a><p>Сайт игроков Saint Rose • Arizona RP<br><a href="#air">Шпаргалка для рации</a> • <a href="#profile">Личное дело</a><br>Карта и сообщения рации — стилизация под SA-MP.</p><a href="assets/licenses.txt" target="_blank">Лицензии</a><a href="#home">Наверх</a></footer>
+<footer class="wrap"><a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a><p>Сайт игроков Saint Rose • Arizona RP<br><a href="#air">Шпаргалка для рации</a> • <a href="#profile">Личное дело</a><br>Карта и сообщения рации — стилизация под SA-MP.</p><a href="assets/licenses.txt" target="_blank">Лицензии</a><a href="#home">На главную</a></footer>
 <dialog id="showcase" aria-labelledby="prizeTitle"><button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button><div id="showBody"></div></dialog>
 <dialog id="drill" aria-labelledby="drillTitle">
   <button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#cross"/></svg></button>
