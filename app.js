@@ -211,6 +211,8 @@ function routeWelcome() {
 $('#say-yes').onclick = () => {
   invitation.close();
   openDialog($('#join'));
+  const field=$('#entry input');
+  if(field && $('#arrival').value){field.value=$('#arrival').value.trim();field.focus()}
 };
 $('#maybe-later').onclick = () => invitation.close();
 invitation.addEventListener('close', () => {

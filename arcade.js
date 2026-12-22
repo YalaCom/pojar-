@@ -54,7 +54,17 @@ function prepare(){
   overlay('Расчёт на месте',job.description+' Нажимай на пламя или используй клавиши 1–4.','Начать',startGame);
 }
 $('#acceptCall').onclick=prepare;
-function startGame(){
+let attempt,session=0;
+async function startGame(){
+  const rev=++session;
+  attempt=null;
+  if(window.fd?.me){
+    mode='loading';$('#playButtons').replaceChildren();$('#instructions').textContent='Связываемся с диспетчером…';
+    const ticket=await window.fd.start(selected);
+    if(rev!==session||!game.open)return;
+    if(ticket)attempt={job:selected,ticket,trace:[],since:performance.now()};
+    else $('#record').textContent='Без зачёта • нет связи';
+  }
   const job=jobs[selected];wave=done=0;remaining=job.seconds*1000;
   targets.replaceChildren();generateWave();resume();
 }
@@ -69,6 +79,7 @@ function generateWave(){
     b.onclick=()=>{
       if(mode!=='play'||b.disabled)return;
       if(performance.now()>=deadline){finish(false);return}
+      if(attempt)attempt.trace.push([i,Math.floor(performance.now()-attempt.since)]);
       bursts.push({x:x/100,y:y/100,at:performance.now()});
       b.dataset.hp=+b.dataset.hp-1;
       if(+b.dataset.hp)return;
@@ -125,7 +136,8 @@ function resume(){
 function pause(){
   if(mode!=='play')return;
   remaining=Math.max(0,deadline-performance.now());mode='paused';stopLoop();
-  overlay('Пауза','Осталось '+timeText(remaining)+'.','Продолжить',resume);
+  const extra=attempt?' После паузы выезд идёт только в личный рекорд.':'';attempt=null;
+  overlay('Пауза','Осталось '+timeText(remaining)+'.'+extra,'Продолжить',resume);
 }
 $('#freeze').onclick=pause;
 function finish(win){
@@ -137,6 +149,10 @@ function finish(win){
   if(record)player.times[selected]=elapsed;
   savePlayer();pick(selected);
   $('#record').textContent='Рекорд '+timeText(player.times[selected]);
+  if(attempt){
+    const rev=session;
+    window.fd.finish(attempt).then(text=>{if(rev===session&&mode==='done')$('#instructions').textContent+=' '+text});
+  }
   const next=player.times.findIndex(t=>!t);
   overlay('Пожар потушен!',(record?'Новый рекорд! ':'Твоё время — ')+timeText(elapsed)+'. '+(next<0?'Все районы пройдены. Нашивка «Весь город» в твоём деле.':'Открыто районов '+player.times.filter(Boolean).length+' из 3.'),next<0?'Личное дело':'Следующий вызов',()=>{
     if(next<0){game.close();location.hash='profile'}else{pick(next);prepare()}
@@ -147,6 +163,6 @@ game.addEventListener('keydown',e=>{
   if(/^[1-4]$/.test(e.key)){e.preventDefault();targets.children[+e.key-1]?.click()}
   if(e.key.toLowerCase()==='p')pause();
 });
-game.addEventListener('close',()=>{mode='idle';stopLoop();targets.replaceChildren()});
+game.addEventListener('close',()=>{session++;mode='idle';stopLoop();targets.replaceChildren()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 

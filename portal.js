@@ -1,7 +1,7 @@
 'use strict';
 // Browser-only player profile. Site scores are independent of Arizona RP.
 const saveKey='srfd.player.v1';
-const player={nick:'Alex_Rivera',avatar:0,role:'',exam:-1,signal:0,times:[0,0,0],quests:[0,0]};
+const player={nick:'',avatar:0,role:'',exam:-1,signal:0,times:[0,0,0],quests:[0,0]};
 let canSave=true;
 try{
   const prev=JSON.parse(localStorage.getItem(saveKey));
@@ -80,7 +80,7 @@ function drawCard(){
   const w=sheet.naturalWidth/2,h=sheet.naturalHeight/2;
   g.drawImage(sheet,player.avatar%2*w+5,Math.floor(player.avatar/2)*h+5,w-10,h-10,56,188,343,343);
   write('ИГРОК',454,207,23,'#78583d');
-  write(player.nick.trim()||'Без позывного',450,275,56,'#141315','Russo',602);
+  write(window.fd?.me?.nick||player.nick.trim()||'Без позывного',450,275,56,'#141315','Russo',602);
   write('РОЛЬ В РАСЧЁТЕ',454,341,23,'#78583d');
   write(player.role||'Курсант',450,398,49,'#c23420');
   box(454,436,609,3,'#b19b7c');
@@ -91,6 +91,7 @@ function drawCard(){
   box(12,578,1096,74,'#171519');
   write('San Fierro',52,635,52,'#ffbf3e','West');
   write('ARIZONA RP   /   КАРТОЧКА ИГРОКА',552,625,26,'#fff0cf');
+  window.fd?.decorate(g);
   const version=++cardVersion;
   card.toBlob(blob=>{
     if(version!==cardVersion)return;
@@ -113,13 +114,13 @@ $('#generateName').onclick=()=>{
 portraitNames.forEach((name,i)=>{
   const b=document.createElement('button');b.setAttribute('aria-label',name);
   b.style.backgroundPosition=(i%2?'right':'left')+' '+(i<2?'top':'bottom');
-  b.onclick=()=>{player.avatar=i;savePlayer()};
+  b.onclick=()=>{if(window.fd?.me)return window.fd.equip('avatar',i);player.avatar=i;savePlayer()};
   $('.avatars').append(b);
 });
 const fontsReady=Promise.all(['42px Russo','52px West'].map(f=>document.fonts.load(f)));
 fontsReady.then(drawCard);
 function renderProfile(){
-  all('.avatars button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===player.avatar)));
+  all('.avatars button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(window.fd?.me?.avatar??player.avatar))));
   $('#examRecord').textContent=player.exam<0?'':'Рекорд '+player.exam+' / 10';
   $('#roleRecord').textContent=player.role;
   $('#earned').textContent=unlocked().length+' / '+medals.length;
