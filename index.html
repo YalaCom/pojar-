@@ -11,7 +11,8 @@
 <link rel="preload" href="assets/watch.webp" as="image">
 <link rel="preload" href="assets/unifrakturcook.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="assets/anime.min.js"></script>
+<link rel="preload" href="assets/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portal.css">
 <script defer src="app.js"></script>
 <script defer src="portal.js"></script>
@@ -57,13 +58,12 @@
 <img class="scene " alt="" src="assets/engine.webp" fetchpriority="low">
 <img class="scene " alt="" src="assets/crew.webp" fetchpriority="low">
 </div>
-<video class="fire" muted playsinline loop preload="none" src="assets/fire.mp4"></video>
-<div class="glow"></div><div class="shadow"></div><canvas id="sparks"></canvas></div>
+<div class="shadow"></div></div>
 <div class="wrap intro">
-<div class="titleArt"><div class="server rise">ARIZONA ROLE PLAY</div>
+<div class="titleArt"><div class="server">ARIZONA ROLE PLAY</div>
 <h1><span>Пожарный</span> <span>департамент</span></h1>
-<div class="script rise" lang="en">Saint Rose</div></div>
-<div class="actions rise"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><a class="trailer ride" href="#games"><svg class="icon"><use href="#pad"/></svg>Игры</a><button class="trailer cinema" aria-label="Смотреть трейлер" title="Смотреть трейлер" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></button></div>
+<div class="script" lang="en">Saint Rose</div></div>
+<div class="actions"><button class="primary" data-open="join"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button><a class="trailer ride" href="#games"><svg class="icon"><use href="#pad"/></svg>Игры</a><button class="trailer cinema" aria-label="Смотреть трейлер" title="Смотреть трейлер" data-open="movie"><span class="circle"><svg class="icon " aria-hidden="true"><use href="#play"/></svg></span></button></div>
 </div>
 <div class="wrap controls">
 <div class="pager"><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><div class="track" aria-live="polite"><b id="count">01</b><i><em></em></i>03</div></div>
@@ -73,7 +73,7 @@
 <p><strong>[Рация FD]</strong> <span id="report">Первый расчёт, на выезд!</span></p></div>
 </div>
 <div class="options"><button id="sound" aria-pressed="false" aria-label="Включить музыку West Coast"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Радио выкл</span></button>
-<button id="motion" aria-label="Остановить анимацию"><svg class="icon " aria-hidden="true"><use href="#pause"/></svg></button></div>
+</div>
 </div>
 <audio id="ambience" loop preload="none" src="assets/ambience.mp3"></audio>
 </section>
@@ -81,17 +81,17 @@
 <section class="block" id="sections"><div class="wrap">
  <div class="label"><i class="bars"></i>Saint Rose • Fire Department</div>
  <h2>Все <em>разделы</em></h2>
- <div class="directory"><article><div class="category"><img loading="lazy" src="assets/engine.webp" alt=""><h3>Игры</h3></div><a href="#games">Все игры<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#dispatch">На вызов<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#hills">Горки<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#signal">Запомни сигнал<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
-<article><div class="category"><img loading="lazy" src="assets/vault.webp" alt=""><h3>Игроки</h3></div><a href="#players">Топ игроков<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#profile">Личное дело<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#collection">Коллекция<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#quests">Квесты Калеба<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
-<article><div class="category"><img loading="lazy" src="assets/chief.webp" alt=""><h3>Департамент</h3></div><a href="#chief">San Tequila<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#service">Будни FD<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#gallery">Галерея<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#recruit">Как вступить<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
-<article><div class="category"><img loading="lazy" src="assets/academy.webp" alt=""><h3>Учебная часть</h3></div><a href="#academy">Академия<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#bonus">Премии<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#air">Рация<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#faq">Частые вопросы<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article></div>
+ <div class="directory"><article><div class="category"><img fetchpriority="low" src="assets/engine.webp" alt=""><h3>Игры</h3></div><a href="#games">Все игры<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#dispatch">На вызов<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#hills">Горки<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#signal">Запомни сигнал<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img fetchpriority="low" src="assets/vault.webp" alt=""><h3>Игроки</h3></div><a href="#players">Топ игроков<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#profile">Личное дело<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#collection">Коллекция<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#quests">Квесты Калеба<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img fetchpriority="low" src="assets/chief.webp" alt=""><h3>Департамент</h3></div><a href="#chief">San Tequila<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#service">Будни FD<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#gallery">Галерея<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#recruit">Как вступить<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article>
+<article><div class="category"><img fetchpriority="low" src="assets/academy.webp" alt=""><h3>Учебная часть</h3></div><a href="#academy">Академия<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#bonus">Премии<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#air">Рация<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#faq">Частые вопросы<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article></div>
 </div></section>
 <section class="block" id="games"><div class="wrap">
  <div class="label"><i class="bars"></i>Saint Rose • Игровой зал</div>
  <h2>Выбери <em>игру</em></h2>
- <div class="game-shelf"><a class="game-tile" href="#dispatch"><img loading="lazy" src="assets/crew.webp" alt=""><div><span>Выезды • Топ месяца</span><h3>На вызов</h3><p>Выбери район и потуши все очаги на время.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
-<a class="game-tile" href="#hills"><img loading="lazy" src="assets/engine.webp" alt=""><div><span>Заезд • 1 км</span><h3>Горки</h3><p>Проведи машину по холмам и собери жетоны.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
-<a class="game-tile" href="#signal"><img loading="lazy" src="assets/shot0.webp" alt=""><div><span>Память • 5 раундов</span><h3>Запомни сигнал</h3><p>Повтори сигналы диспетчера и получи нашивку.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a></div>
+ <div class="game-shelf"><a class="game-tile" href="#dispatch"><img fetchpriority="low" src="assets/crew.webp" alt=""><div><span>Выезды • Топ месяца</span><h3>На вызов</h3><p>Выбери район и потуши все очаги на время.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
+<a class="game-tile" href="#hills"><img fetchpriority="low" src="assets/engine.webp" alt=""><div><span>Заезд • 1 км</span><h3>Горки</h3><p>Проведи машину по холмам и собери жетоны.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
+<a class="game-tile" href="#signal"><img fetchpriority="low" src="assets/shot0.webp" alt=""><div><span>Память • 5 раундов</span><h3>Запомни сигнал</h3><p>Повтори сигналы диспетчера и получи нашивку.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a></div>
 </div></section>
 <section class="block" id="signal"><div class="wrap">
  <div class="label"><i class="bars"></i>Тренировка памяти</div>
@@ -162,7 +162,6 @@
 <section id="chief" aria-labelledby="chiefName">
   <div class="chief-scene" aria-hidden="true">
     <img src="assets/chief.webp" width="1860" height="846" alt="" loading="lazy" decoding="async">
-    <i class="beacon"></i><i class="chief-flare"></i>
   </div>
   <div class="wrap chief-intro">
     <div class="chief-label"><img src="assets/crest.svg" width="62" height="62" alt=""><span>Saint Rose<small>Fire Department</small></span></div>
@@ -229,14 +228,14 @@
 <section class="block dossier" id="profile"><div class="wrap">
   <div class="label"><i class="bars"></i>Клуб игроков FD</div>
   <h2>Личное <em>дело</em></h2>
-  <div id="mySeason"></div><div class="twocol card-maker">
+  <div id="mySeason" aria-live="polite"><span>Загружаем статистику…</span></div><div class="twocol card-maker">
     <div>
       <div class="badges-head"><label for="nickname">Ник персонажа</label><button id="generateName" class="smallbtn">Случайный ник</button></div>
       <input id="nickname" maxlength="24" autocomplete="off" placeholder="Имя_Фамилия" spellcheck="false">
       <div class="avatars" aria-label="Выбор портрета"></div>
       <p class="note">Пройди <a href="#academy">тест на роль</a>, чтобы добавить специальность. Карточка сувенирная и не подтверждает ранг в игре.</p>
     </div>
-    <div class="card-shell"><img width="1120" height="664" id="playerCard" alt="Персональная карточка игрока">
+    <div class="card-shell"><img width="1120" height="664" id="playerCard" decoding="async" alt="Персональная карточка игрока">
       <a id="saveCard" download="Saint-Rose-FD.png" class="primary"><svg class="icon"><use href="#download"/></svg>Скачать карточку</a><p class="save-hint">На телефоне можно зажать карточку и сохранить её в фото.</p>
     </div>
   </div>
@@ -305,7 +304,7 @@
   <div class="call-stage">
     <div class="call-art" aria-hidden="true">
       <div class="call-flash"></div>
-      <img src="assets/recruit.webp" alt="" draggable="false" decoding="async">
+      <img loading="lazy" src="assets/recruit.webp" alt="" draggable="false" decoding="async">
     </div>
     <div class="call-bubble">
       <div class="call-flag" aria-hidden="true">

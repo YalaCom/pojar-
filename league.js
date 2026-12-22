@@ -82,14 +82,6 @@ function showPrize(id,won=false){
  show('<div class="reveal '+(won?'won':'')+'"><div class="eyebrow">'+(won?'Сундук открыт!':g?.[1]||'Победа')+'</div><div class="big-prize">'+prizeArt(id)+'</div><h3 id="prizeTitle">'+title(id)+'</h3>'+
  (!available?'<p>Закрыто. Этот предмет можно получить только за первое место по итогам месяца.</p><a class="primary" href="#players">К рейтингу</a>':
  g?'<button id="wear" class="primary">'+(on?'Снять':'Надеть')+'</button>':'<p>Полная коллекция! Звезда добавлена в твою статистику.</p>')+'</div>');
- if(won&&motion){
-   for(let i=0;i<38;i++){
-    const spark=document.createElement('i');spark.className='prize-spark';view.append(spark);
-    const a=2*Math.PI*i/38,d=130+Math.random()*180;
-    spark.style.background=colors[i%6][1];
-    spark.animate([{opacity:1,transform:'rotate(0)'},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) rotate(530deg)'}],{duration:900+Math.random()*800,easing:'ease-out'}).onfinish=()=>spark.remove();
-   }
- }
  if($('#wear'))$('#wear').onclick=()=>equip(g[0],on?0:id);
  const link=view.querySelector('a');if(link)link.onclick=()=>dialog.close();
 }
@@ -122,6 +114,8 @@ function standings(){
 }
 function registration(host){
  $('#arrival').hidden=!!me();
+ // Background refreshes must not replace a form while the player is typing.
+ if(!me() && data.signed && host.querySelector('form'))return;
  if(!data.signed){
    host.innerHTML='<strong>Попади в топ месяца</strong><p>Выбери игровой ник. Другие игроки увидят твои очки и награды.</p><a class="primary" target="_top" href="'+data.signIn+'">Войти в лигу</a>';return;
  }
@@ -142,8 +136,10 @@ function registration(host){
 }
 function profile(){
  const p=me();
- nick.readOnly=!!p;nick.value=p?p.nick:player.nick;$('#generateName').hidden=!!p;
- $('#mySeason').innerHTML=p?'<div class="season-stats">'+[['Место',p.stats?.place||'—'],['Очки',p.stats?.points||0],['Жетоны',p.history.length],['Победы',p.history.filter(h=>tier(h)===2).length]].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>':'<a class="smallbtn" href="#players">Войти в рейтинг</a>';
+ nick.readOnly=!!p;
+ if(nick.value!==(p?p.nick:player.nick))nick.value=p?p.nick:player.nick;
+ $('#generateName').hidden=!!p;
+ $('#mySeason').innerHTML=p?'<div class="season-stats">'+[['Место',p.stats?.place||'—'],['Очки',p.stats?.points||0],['Жетоны',p.history.length],['Победы',p.history.filter(h=>tier(h)===2).length]].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>':'<div class="season-guest"><span>Статистика сезона</span><a class="smallbtn" href="#players">Войти в рейтинг</a></div>';
  const history=p?.history||[];
  $('#history').innerHTML='<div class="badges-head"><h3>Жетоны месяца</h3><a href="#collection" class="smallbtn">Коллекция</a></div>'+(history.length?history.map(h=>'<div class="token-row">'+icon(9+tier(h))+'<strong>'+month(h.season)+'</strong><span>№ '+h.place+' · '+h.points+' очк.</span>'+(h.item?'<button class="smallbtn" data-reward="'+h.item+'">'+title(h.item)+'</button>':tier(h)===2?'<button class="smallbtn" data-chest="'+h.season+'">Открыть сундук</button>':'')+'</div>').join(''):'<p>После первого месяца участия здесь и на карточке появится твой жетон.</p>');
  all('[data-reward]').forEach(b=>b.onclick=()=>showPrize(+b.dataset.reward));
@@ -172,13 +168,14 @@ async function refresh(season){
  try{await update(null,season)}
  catch(e){
   if(data.current){say(e.message);return}
+  $('#mySeason').textContent='Статистика лиги временно недоступна.';
   $('#ranking').innerHTML='<div class="zero"><h3>Нет связи с лигой</h3><p>Личные тренировки доступны. Попробуй обновить рейтинг позже.</p></div>';
  }
 }
 async function openChest(season){
  show('<div class="unbox"><img src="assets/vault.webp" alt=""><h3 id="prizeTitle">Открываем сундук…</h3></div>');
  try{
-   const [result]=await Promise.all([update({action:'open',season}),new Promise(r=>setTimeout(r,motion?1350:0))]);
+   const result=await update({action:'open',season});
    if(dialog.open&&$('.unbox'))showPrize(result.drop,true);else say('Получено: '+title(result.drop));
  }catch(e){dialog.close();say(e.message);refresh()}
 }

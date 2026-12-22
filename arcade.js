@@ -1,4 +1,5 @@
 'use strict';
+const reduceGameEffects=matchMedia('(prefers-reduced-motion: reduce)');
 const jobs=[
   {name:'Калтон-Хайтс',place:'Жилой квартал',art:'hills',seconds:25,rounds:1,hp:1,
    description:'На склоне вспыхнули четыре окна. Попади струёй в каждый очаг.',
@@ -19,7 +20,6 @@ function pick(i){
   const job=jobs[i],best=player.times[i];
   all('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===i)));
   $('#roadTrace').setAttribute('d',job.path);
-  if(motion)$('#roadTrace').animate([{opacity:0},{opacity:1}],{duration:380});
   $('#orders').textContent=job.description;
   $('#bestTime').textContent=best?'Лучшее время — '+timeText(best):'Время на выезд — '+job.seconds+' с';
   $('#clearCount').textContent='Пройдено '+player.times.filter(Boolean).length+' / 3';
@@ -101,7 +101,7 @@ function waterFx(now){
   const w=spray.width,h=spray.height;
   water.clearRect(0,0,w,h);
   bursts=bursts.filter(p=>now-p.at<320);
-  if(!motion)return;
+  if(reduceGameEffects.matches)return;
   for(const p of bursts){
     const t=(now-p.at)/320,x=p.x*w,y=p.y*h;
     water.globalAlpha=Math.max(0,1-t);

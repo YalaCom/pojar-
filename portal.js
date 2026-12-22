@@ -29,7 +29,6 @@ $('#join .prepare').onclick=()=>$('#join').close();
 all('[data-filter]').forEach((btn,i)=>btn.onclick=()=>{
   all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
   shots.forEach((s,j)=>s.hidden=Math.floor(j/3)!==i);
-  enter(shots.filter(s=>!s.hidden),12);
 });
 
 // Verification premium, calculated for the selected points as a whole.
