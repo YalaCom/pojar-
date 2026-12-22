@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portal.css">
+<script defer src="assets/rescue.js"></script>
 <script defer src="app.js"></script>
 <script defer src="portal.js"></script>
 <script defer src="arcade.js"></script>
@@ -21,6 +22,7 @@
 <script defer src="league.js"></script>
 <link rel="stylesheet" href="assets/pages.css">
 <script defer src="assets/hills.js"></script>
+<link rel="stylesheet" href="assets/rescue.css">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -87,11 +89,36 @@
 <article><div class="category"><img fetchpriority="low" src="assets/academy.webp" alt=""><h3>Учебная часть</h3></div><a href="#academy">Академия<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#bonus">Премии<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#air">Рация<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a><a href="#faq">Частые вопросы<svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a></article></div>
 </div></section>
 <section class="block" id="games"><div class="wrap">
- <div class="label"><i class="bars"></i>Saint Rose • Игровой зал</div>
- <h2>Выбери <em>игру</em></h2>
- <div class="game-shelf"><a class="game-tile" href="#dispatch"><img fetchpriority="low" src="assets/crew.webp" alt=""><div><span>Выезды • Топ месяца</span><h3>На вызов</h3><p>Выбери район и потуши все очаги на время.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
-<a class="game-tile" href="#hills"><img fetchpriority="low" src="assets/engine.webp" alt=""><div><span>Заезд • 1 км</span><h3>Горки</h3><p>Проведи машину по холмам и собери жетоны.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a>
-<a class="game-tile" href="#signal"><img fetchpriority="low" src="assets/shot0.webp" alt=""><div><span>Память • 5 раундов</span><h3>Запомни сигнал</h3><p>Повтори сигналы диспетчера и получи нашивку.</p></div><b><svg class="icon" aria-hidden="true"><use href="#play"/></svg></b></a></div>
+ <div id="hall">
+  <div class="hall-head"><div><div class="label"><i class="bars"></i>Saint Rose • Fire Department</div><h2>Игровой <em>зал</em></h2></div>
+  <div class="hall-total"><span>Пройдено испытаний</span><strong id="fg-progress"></strong><i><b></b></i></div></div>
+  <div id="fg-tabs" aria-label="Жанры игр"></div>
+  <div id="fg-list"></div>
+  <p class="note">Звёзды и рекорды испытаний сохраняются в этом браузере. В <a href="#players">топ месяца</a> идут только выезды в игре «На вызов».</p>
+ </div>
+ <div id="arena" hidden>
+  <div class="fg-head"><a href="#games"><svg class="icon mirror"><use href="#chev"/></svg>Все игры</a><h2 id="fg-title"></h2>
+   <button id="fg-audio" aria-pressed="false" aria-label="Звук игры"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+  </div>
+  <div class="fg-layout">
+   <div class="fg-window">
+    <div class="fg-hud"><strong id="fg-meter"></strong><output id="fg-time"></output><button type="button" id="fg-pause" disabled>Пауза</button></div>
+    <div class="fg-screen">
+     <canvas id="fg-board" width="600" height="540" aria-describedby="fg-help" tabindex="0"></canvas>
+     <div id="fg-curtain"><div><h3 id="fg-result"></h3><p id="fg-report"></p><button class="primary" id="fg-start">Начать</button><a id="fg-next" hidden>Дальше</a></div></div>
+    </div>
+    <div id="fg-status"></div>
+   </div>
+   <aside>
+    <div id="fg-cover"></div>
+    <div class="fg-brief"><h3>Результаты</h3><p id="fg-goal"></p>
+     <details id="fg-rules"><summary>Как играть</summary><p id="fg-help"></p></details>
+     <div class="fg-pb"><span>Рекорд</span><strong id="fg-best"></strong></div>
+     <button id="fg-reset">Начать заново</button>
+    </div>
+   </aside>
+  </div>
+ </div>
 </div></section>
 <section class="block" id="signal"><div class="wrap">
  <div class="label"><i class="bars"></i>Тренировка памяти</div>

@@ -117,9 +117,10 @@ invitation.addEventListener('close', () => {
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
   function route(initial=false) {
     const hash=location.hash;
-    const active=pages.find(p=>'#'+p.id===hash) || hero;
+    const mission=window.FireHall?.lookup(hash);
+    const active=mission?$('#games'):pages.find(p=>'#'+p.id===hash) || hero;
     const key='#'+active.id;
-    if(hash && hash!=='#invite' && key!==hash)history.replaceState(null,'','#home');
+    if(!mission && hash && hash!=='#invite' && key!==hash)history.replaceState(null,'','#home');
     all('dialog[open]').forEach(d=>d.close());
     for(const p of pages)p.hidden=p!==active;
     const group=groups.find(links=>links.some(a=>a.hash===key));
@@ -136,10 +137,11 @@ invitation.addEventListener('close', () => {
       return copy;
     });
     sub.firstElementChild.replaceChildren(...subLinks);
-    sub.hidden=!group;
+    sub.hidden=!group || key==='#games';
     main.dataset.page=active.id;
     document.body.dataset.page=active.id;
-    document.title=active===hero?title:names.get(key)+' — Saint Rose FD';
+    document.title=active===hero?title:(mission?.name||names.get(key))+' — Saint Rose FD';
+    window.FireHall?.show(mission);
     sync();
     if(!initial){
       active.tabIndex=-1;
