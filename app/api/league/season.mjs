@@ -32,7 +32,7 @@ export async function league(db,uid,input={},now=Date.now()){
  const day=calendar(now), current=day.slice(0,7);
  const q=(sql,...args)=>db.prepare(sql).bind(...args);
  const rows=async(...args)=>(await q(...args).all()).results;
- if(action!=='view')check(uid,'Войди через ChatGPT, чтобы участвовать.',401);
+ if(action!=='view')check(uid,'Сессия истекла. Войди в профиль ещё раз.',401);
  if(action==='register'){
    const nick=typeof input.nick==='string'?input.nick.trim():'';
    check(/^[A-Za-zА-Яа-яЁё][A-Za-zА-Яа-яЁё0-9_]{2,23}$/.test(nick),'Ник от 3 до 24 символов. Начни с буквы, используй буквы, цифры и _.');

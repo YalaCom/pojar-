@@ -123,7 +123,7 @@ function standings(){
 function registration(host){
  $('#arrival').hidden=!!me();
  if(!data.signed){
-   host.innerHTML='<strong>Попади в топ месяца</strong><p>Войди через ChatGPT и выбери ник. Остальные игроки увидят твой ник, статистику и призы.</p><a class="primary" target="_top" href="'+data.signIn+'">Войти через ChatGPT</a>';return;
+   host.innerHTML='<strong>Попади в топ месяца</strong><p>Выбери игровой ник. Другие игроки увидят твои очки и награды.</p><a class="primary" target="_top" href="'+data.signIn+'">Войти в лигу</a>';return;
  }
  if(me()){
   try{sessionStorage.removeItem('fd.draft')}catch{}
@@ -131,7 +131,7 @@ function registration(host){
   host.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>$('#join').close());return;
  }
  const draft=host.querySelector('input')?.value||$('#arrival').value;
- host.innerHTML='<form><label>Твой игровой ник<input name="handle" placeholder="Имя_Фамилия" required minlength="3" maxlength="24" autocomplete="off" spellcheck="false"></label><p>Выбери постоянный ник. Его, статистику и награды увидят другие игроки сайта.</p><button class="primary">Войти в топ</button><p role="alert"></p></form>';
+ host.innerHTML='<form><label>Ник для рейтинга сайта<input name="handle" placeholder="Имя_Фамилия" required minlength="3" maxlength="24" autocomplete="off" spellcheck="false"></label><p>Ник останется за тобой. Участники увидят его, статистику и награды.</p><button class="primary">Войти в топ</button><p role="alert"></p></form>';
  host.querySelector('input').value=draft;
  host.querySelector('form').onsubmit=async e=>{
   e.preventDefault();const btn=host.querySelector('button');btn.disabled=true;
@@ -172,7 +172,7 @@ async function refresh(season){
  try{await update(null,season)}
  catch(e){
   if(data.current){say(e.message);return}
-  $('#ranking').innerHTML='<div class="zero"><h3>Нет связи с лигой</h3><p>Личные тренировки доступны. Попробуй обновить рейтинг или <a class="smallbtn" href="https://saint-rose-fire-dept-rp.alpinejay512.chatgpt.site/#players">открой портал FD</a>.</p></div>';
+  $('#ranking').innerHTML='<div class="zero"><h3>Нет связи с лигой</h3><p>Личные тренировки доступны. Попробуй обновить рейтинг позже.</p></div>';
  }
 }
 async function openChest(season){

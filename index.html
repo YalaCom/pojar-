@@ -38,7 +38,7 @@
 <div class="wrap bar">
 <a href="#home" class="brand"><img src="assets/crest.svg" width="56" height="56" alt=""><span>Saint Rose<small>Fire Department</small></span></a>
 <nav id="links" aria-label="Основное меню">
-<a href="#home">Главная</a><a class="leagueLink" href="#players">Игроки</a><a href="#dispatch">Выезды</a><a href="#service">Служба</a><a href="#bonus">Премии</a><a href="#academy">Академия</a><a href="#profile">Личное дело</a><a href="#quests">Квесты</a><a href="#gallery">Галерея</a><a href="#air">Рация</a><a href="#faq">Вопросы</a>
+<a href="#home">Главная</a><a class="leagueLink" href="#players">Игроки</a><a href="#dispatch">Выезды</a><a href="#chief">Начальник</a><a href="#service">Служба</a><a href="#bonus">Премии</a><a href="#academy">Академия</a><a href="#profile">Личное дело</a><a href="#quests">Квесты</a><a href="#gallery">Галерея</a><a href="#air">Рация</a><a href="#faq">Вопросы</a>
 </nav>
 <a class="forum" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Форум<span> Arizona RP</span></a>
 <button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
@@ -72,8 +72,8 @@
 <audio id="ambience" loop preload="none" src="assets/ambience.mp3"></audio>
 </section>
 <section class="block" id="players"><div class="wrap">
- <div class="label"><i class="bars"></i>Saint Rose • Лига FD</div>
- <div class="section-top"><h2>Топ <em>сотрудников</em></h2><span class="stamp" id="seasonStamp">Сезон месяца</span></div>
+ <div class="label"><i class="bars"></i>Saint Rose • Рейтинг сайта</div>
+ <div class="section-top"><h2>Топ <em>сотрудников</em></h2><span class="stamp" id="seasonStamp">Текущий сезон</span></div>
  <div class="season-layout">
   <div class="league-main">
    <div class="standings-head">
@@ -94,8 +94,8 @@
  </div>
  <div id="daily"></div>
  <details class="rules"><summary>Как получить жетон и выиграть сундук?</summary>
- <p>Войди через ChatGPT, задай игровой ник и пройди выезды на этом сайте. Каждый день за первый успешный выезд в жилой квартал получишь 100 очков, в мастерскую — 200, в порт — 300. Повторы и выезды с паузой идут в личные рекорды. Очки из Arizona RP и ручные счётчики не учитываются.</p>
- <p>При равенстве выше тот, кто первым набрал свои очки. Сутки и месяц меняются в 00:00 по Москве. В новом месяце таблица начинается заново. За каждый месяц участия получишь жетон с местом. Участие отмечается при входе на сайт с игровым ником.</p>
+ <p>Выбери игровой ник и проходи выезды на сайте. Каждый день за первый успешный выезд в жилой квартал получишь 100 очков, в мастерскую — 200, в порт — 300. Повторы и выезды с паузой идут в личные рекорды. Очки из Arizona RP и ручные счётчики не учитываются.</p>
+ <p>При равенстве выше тот, кто первым набрал свои очки. Сутки и месяц меняются в 00:00 по Москве. В новом месяце таблица начинается заново. За каждый месяц участия получишь жетон. Итоговое место появится в личном деле. Участие отмечается при входе на сайт с игровым ником.</p>
  <p>Победителя определяем по итогам месяца. Нужен хотя бы один зачётный выезд. Сундук останется в личном деле, пока ты его не откроешь. У всех закрытых призов одинаковый шанс. После полной коллекции за каждую победу даём звезду ветерана.</p>
  </details>
 </div></section>
@@ -120,39 +120,60 @@
   </div>
   <p class="note">Для зачёта в <a href="#players">топ месяца</a> войди с ником и пройди выезд без паузы. Личные рекорды сохраняются в браузере.</p>
 </div></section>
+<section id="chief" aria-labelledby="chiefName">
+  <div class="chief-scene" aria-hidden="true">
+    <img src="assets/chief.webp" width="1860" height="846" alt="" loading="lazy" decoding="async">
+    <i class="beacon"></i><i class="chief-flare"></i>
+  </div>
+  <div class="wrap chief-intro">
+    <div class="chief-label"><img src="assets/crest.svg" width="62" height="62" alt=""><span>Saint Rose<small>Fire Department</small></span></div>
+    <div class="chief-title">
+      <p>Начальник департамента</p>
+      <h2 id="chiefName" lang="en">San <span>Tequila</span></h2>
+    </div>
+    <a class="poster" href="assets/chief.webp" download="San-Tequila.webp"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Скачать постер</a>
+  </div>
+</section>
 <section class="wrap block" id="service">
 <div class="label"><i class="bars"></i>Служба в департаменте</div>
 <h2>Будни <em>FD</em></h2>
 <div class="split">
 <div class="feature"><img loading="lazy" src="assets/crew.webp" alt="Расчёт тушит пожар у склада"></div>
 <div class="duties">
-<details name="jobs" open><summary>Тушение пожаров</summary><p>Собирай расчёт в Сан-Фиерро, садись в пожарную машину и отправляйся на вызов. В игре новый пожар возникает каждые 10 минут. У пожарной машины 5 000 HP и бак на 200 литров.</p></details>
-<details name="jobs" ><summary>Выездные проверки</summary><p>Со второго ранга можно собрать от двух до пяти человек и взять проверку в здании департамента. На объекте проходите мини-игры. За каждую проверенную точку команда получает премию.</p></details>
-<details name="jobs" ><summary>Установка сигнализаций</summary><p>С третьего ранга можно брать заявки на установку сигнализации в домах и бизнесах. Если за 12 часов никто не примет заказ, система установит её автоматически.</p></details>
+<details name="jobs" open><summary>Тушение пожаров</summary><p>По описанию обновления от 1 ноября, интервал между пожарами сократили до 10 минут. Пожарным машинам увеличили запас прочности до 5 000 HP, а объём топливного бака — до 200 литров.</p></details>
+<details name="jobs" ><summary>Выездные проверки</summary><p>Зайди в здание департамента и открой меню проверок на пикапе. Обычные заявки создаёт система, генеральные назначает руководство. На объекте проходи мини-игры в отмеченных точках. За каждую точку начисляют премию. Условия допуска смотри в меню выбранной проверки.</p></details>
+<details name="jobs" ><summary>Установка сигнализаций</summary><p>Сигнализацию для дома или бизнеса заказывают в палатке пожарных. Постоянная палатка стоит у базы в Сан-Фиерро. По описанию от 1 ноября, сигнализация снижает налоги на 30 дней. Доступ к заявкам уточняй в игре после изменений 19 ноября.</p></details>
 <details name="jobs" ><summary>Задания Калеба</summary><p>Найди Калеба на базе. За 1 000 потушенных пожаров он выдаёт легендарный шлем, а за 200 генеральных проверок — легендарный рюкзак. Каждый предмет защищает от огня и дыма.</p></details>
-<a class="source" href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026" target="_blank" rel="noopener">Обновление Arizona RP от 01.11.2026</a>
 </div></div>
+<div class="field-notes">
+ <h3>Что изменилось в FD</h3>
+ <div>
+ <p><a target="_blank" rel="noopener noreferrer" href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1795056205-patchnotes_19112026-fd3d82a8">19 ноября 2026</a>Требования к пожарным сигнализациям снизили на 50%. Разработчики не уточнили, какие именно показатели изменились.</p>
+ <p><a target="_blank" rel="noopener noreferrer" href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1794429036-patchnotes">12 ноября 2026</a>Начать проверку стало проще. Новые пороги по рангу и составу группы в списке изменений не приведены.</p>
+ <p><a target="_blank" rel="noopener noreferrer" href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026">1 ноября 2026</a>Вышло обновление с проверками, премиями, сигнализациями и заданиями Калеба. Здесь опубликованы исходные формулы.</p>
+ </div>
+</div>
 </section>
 <section class="block mint" id="bonus"><div class="wrap">
-  <div class="label"><i class="bars"></i>Калькулятор проверок</div>
-  <h2>Сколько <em>заплатят?</em></h2>
+  <div class="label"><i class="bars"></i>Калькулятор • ставки от 01.11.2026</div>
+  <h2>Премия <em>за проверку</em></h2>
   <div class="twocol">
     <div class="calc">
       <div class="switches"><button data-rate="0" aria-pressed="true">Обычная</button><button data-rate="1" aria-pressed="false">Генеральная</button></div>
-      <div class="rangeLabel"><label for="crewSize">Участников</label><output id="people" for="crewSize"></output></div>
-      <input type="range" min="2" max="5" value="3" id="crewSize">
+      <div class="rangeLabel"><label for="crewSize">Участников</label><input type="number" id="people" class="cashInput" value="3" inputmode="numeric" min="1" max="9999"></div>
+      <input type="range" min="1" max="50" value="3" id="crewSize" aria-label="Быстрый выбор числа участников">
       <div class="rangeLabel"><label for="points">Проверено точек</label><input id="points" class="cashInput" type="number" min="1" max="9999" value="4" inputmode="numeric"></div>
       <p class="note" id="rateRule"></p>
     </div>
     <div class="receipt" aria-live="polite">
       <div class="receiptTop"><img src="assets/crest.svg" alt="" width="44"> Saint Rose FD</div>
       <div><span>За одну точку</span><strong id="per"></strong></div>
-      <div><span>Всего начислено</span><strong id="gross"></strong></div>
+      <div><span>За все точки</span><strong id="gross"></strong></div>
       <div><span>В казну фракции</span><strong id="tax"></strong></div>
-      <div class="net"><small>После отчисления 10%</small><output id="net"></output></div>
+      <div class="net"><small>Остаток после отчисления 10%</small><output id="net"></output></div>
     </div>
   </div>
-  <p class="note">Расчёт по <a href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026" target="_blank" rel="noopener">обновлению от 01.11.2026</a>. Сумма за выбранные точки без доплат руководства. Как её делят между игроками, в описании не указано.</p>
+  <p class="note">Расчёт по <a href="https://chatwoot.arizona-rp.com/hc/arizona-rp/articles/1793490817-halloween_2026" target="_blank" rel="noopener">обновлению от 01.11.2026</a>. Показана сумма за все точки без доплат руководства. Личную выплату по ней определить нельзя. Введите фактическое число участников, условия допуска проверяйте в игре.</p>
 </div></section>
 <section class="block" id="academy"><div class="wrap">
   <div class="label"><i class="bars"></i>Академия Saint Rose</div>
@@ -160,7 +181,7 @@
   <div class="classroom">
     <div class="instructor"><img loading="lazy" src="assets/academy.webp" alt="Инструктор на фоне пожарной машины"><span>Учебная часть</span></div>
     <div class="exams">
-      <article><span class="eyebrow">10 вопросов • Знание игры</span><h3>Зачёт по FD</h3><p>Кто может начать проверку? Когда установят сигнализацию? Ответь правильно хотя бы на восемь вопросов и получи нашивку.</p><button class="primary" data-test="exam">Начать зачёт</button><small id="examRecord"></small></article>
+      <article><span class="eyebrow">10 вопросов • Знание игры</span><h3>Зачёт по FD</h3><p>Вопросы по ноябрьским обновлениям Arizona RP. Ответь правильно хотя бы на восемь вопросов и получи нашивку на сайте.</p><button class="primary" data-test="exam">Начать зачёт</button><small id="examRecord"></small></article>
       <article><span class="eyebrow">5 ситуаций • Твой стиль игры</span><h3>Кто ты в расчёте?</h3><p>Распредели роли, разберись с накладкой на выезде и узнай, какая роль тебе подходит.</p><button class="outlined" data-test="role">Подобрать роль</button><small id="roleRecord"></small></article>
     </div>
   </div>
@@ -185,7 +206,7 @@
   </div>
   <div id="history"></div><div class="badges-head"><h3>Твои нашивки</h3><strong id="earned"></strong></div>
   <div id="badges"></div>
-  <p id="storeMessage" class="note">Рекорды, роль и нашивки хранятся в этом браузере. Ник, сезонные очки и коллекция привязаны к входу через ChatGPT.</p>
+  <p id="storeMessage" class="note">Рекорды, роль и нашивки сохраняются в этом браузере. Ник, очки сезона и призы хранятся в профиле игрока.</p>
 </div></section>
 <section id="collection" class="block"><div class="wrap">
 <div class="label"><i class="bars"></i>Только из сундука</div>
@@ -197,7 +218,7 @@
 <section class="block" id="quests"><div class="wrap">
   <div class="label"><i class="bars"></i>Квесты Калеба</div>
   <h2>Путь к <em>легенде</em></h2>
-  <p class="lead">Возьми задания у Калеба на базе. Впиши свой прогресс из игры, а после выезда нажимай «+1». Обе награды защищают от огня и дыма.</p>
+  <p class="lead">Возьми оба задания у Калеба на базе. Внеси прогресс из игры вручную. Прибавляй единицу за потушенный пожар или пройденную генеральную проверку. Счётчики остаются в этом браузере.</p>
   <div class="questgrid"></div>
 </div></section>
 <section class="block" id="gallery"><div class="wrap">
@@ -217,7 +238,7 @@
 </section>
 <section class="wrap block" id="faq">
 <div><div class="label"><i class="bars"></i>Частые вопросы</div><h2>О <em>службе</em></h2></div>
-<div><details><summary>Где узнать о наборе на Saint Rose?</summary><p>Открой <a href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer">форум Arizona RP</a>, выбери Saint Rose и найди тему пожарного департамента в разделе государственных организаций. Даты и условия набора публикует руководство сервера.</p></details><details><summary>Где найти базу пожарных?</summary><p>База находится в Сан-Фиерро. Рядом с ней круглосуточно работает палатка, где можно заказать пожарную сигнализацию.</p></details><details><summary>Кто собирает генеральную проверку?</summary><p>Сотрудник с восьмого ранга может назначить проверку одного из 20 объектов и собрать от 10 до 50 участников. Ранг допуска зависит от настроек конкретного выезда.</p></details><details><summary>Как рассчитывается премия за точку?</summary><p>На обычной проверке базовая сумма составляет $500 000 плюс $200 000 за каждого участника. На генеральной — $1 000 000 плюс $50 000 за участника. Десять процентов премии уходит на баланс фракции.</p></details></div>
+<div><details><summary>Где узнать о наборе на Saint Rose?</summary><p>Проверь объявления Saint Rose на <a target="_blank" rel="noopener noreferrer" href="https://forum.arizona-rp.com/">форуме Arizona RP</a> или уточни у руководства FD в игре. Регистрация в рейтинге сайта не даёт должность на сервере.</p></details><details><summary>Где найти базу пожарных?</summary><p>База находится в Сан-Фиерро. Рядом с ней круглосуточно работает палатка, где можно заказать пожарную сигнализацию.</p></details><details><summary>Кто собирает генеральную проверку?</summary><p>Генеральную проверку назначает руководство фракции. Оно выбирает объект и настраивает допуск участников. 12 ноября условия старта изменили. Смотри требования конкретной проверки в игре.</p></details><details><summary>Как рассчитывается премия за точку?</summary><p>По формуле от 1 ноября на обычной проверке базовая сумма составляет $500 000 плюс $200 000 за каждого участника. На генеральной — $1 000 000 плюс $50 000 за участника. Десять процентов премии уходит на баланс фракции.</p></details></div>
 </section>
 <section class="joinBanner"><div class="wrap"><div class="label"><i class="bars"></i>Saint Rose Fire Department</div><h2>Готов к <em>выезду?</em></h2><button class="primary" data-open="callout"><svg class="icon " aria-hidden="true"><use href="#apply"/></svg>Вступить в FD</button></div></section>
 </main>
@@ -268,8 +289,8 @@
 <dialog id="join" aria-labelledby="jt"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button>
 <div class="label"><i class="bars"></i>Saint Rose</div>
 <h2 id="jt">Как <em>вступить в FD</em></h2>
-<div class="enlist" id="entry"></div><ol><li><b>Найди объявление о наборе</b><p>На форуме Arizona RP выбери сервер Saint Rose и открой раздел пожарного департамента.</p></li><li><b>Сверь требования</b><p>Проверь, открыт ли набор, какие нужны документы персонажа и где проходит собеседование.</p></li><li><b>Подготовься к собеседованию</b><p>Продумай, почему твой персонаж хочет служить и как он будет работать в команде. Если нужна заявка, используй образец из темы набора.</p></li></ol>
-<a class="prepare" href="#academy">Пройти тренировку перед собеседованием</a><a class="primary" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Открыть форум Arizona RP</a></dialog>
+<ol><li><b>Найди объявление о наборе</b><p>Проверь объявления Saint Rose на форуме Arizona RP или обратись к руководству FD в игре.</p></li><li><b>Сверь требования</b><p>Проверь, открыт ли набор, какие нужны документы персонажа и где проходит собеседование.</p></li><li><b>Подготовься к собеседованию</b><p>Продумай, почему твой персонаж хочет служить и как он будет работать в команде. Если нужна заявка, используй образец из темы набора.</p></li></ol>
+<a class="prepare" href="#academy">Пройти тренировку перед собеседованием</a><a class="primary" href="https://forum.arizona-rp.com/" target="_blank" rel="noopener noreferrer"><svg class="icon " aria-hidden="true"><use href="#chat"/></svg>Открыть форум Arizona RP</a><div class="enlist" id="entry"></div></dialog>
 <dialog id="movie" aria-label="Трейлер департамента"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button><video controls playsinline preload="none" poster="assets/watch.webp" src="assets/trailer.mp4" aria-label="Видеомонтаж иллюстраций под музыку"></video></dialog>
 <dialog id="viewer" aria-label="Просмотр иллюстраций"><button class="circle close" aria-label="Закрыть"><svg class="icon " aria-hidden="true"><use href="#cross"/></svg></button><img alt=""><div><button class="circle prev" aria-label="Предыдущий кадр"><svg class="icon mirror" aria-hidden="true"><use href="#chev"/></svg></button><button class="circle next" aria-label="Следующий кадр"><svg class="icon " aria-hidden="true"><use href="#chev"/></svg></button><span aria-live="polite"></span><a id="wallpaper" title="Скачать арт" aria-label="Скачать арт" download><svg class="icon"><use href="#download"/></svg></a></div></dialog>
 </body></html>

@@ -225,3 +225,7 @@ if (!routeWelcome() && !welcomeSeen() && (!location.hash || location.hash === '#
     if (!welcomeSeen()) welcomeTimer = setTimeout(() => showWelcome(), 2200);
   });
 }
+const chiefObserver=new IntersectionObserver(([entry])=>{
+  entry.target.classList.toggle('on-air',entry.isIntersecting);
+});
+chiefObserver.observe($('#chief'));
