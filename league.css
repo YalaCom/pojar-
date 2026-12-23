@@ -1,6 +1,11 @@
 .leagueLink{color:var(--gold)}
 @media(min-width:901px) and (max-width:1260px){nav a[href="#gallery"],nav a[href="#air"]{display:none}}
 #players{background:radial-gradient(ellipse at 86% 22%,#462023,transparent 58%),#121013}
+#players .section-top{margin-bottom:22px}
+.monthly-prize{display:flex;align-items:center;gap:14px;padding:14px clamp(12px,2vw,24px);margin-bottom:20px;border:1px solid #ffc04954;border-radius:8px;background:linear-gradient(100deg,#563b1e,#231c1d);color:var(--cream);font:600 clamp(.87rem,1.5vw,1.1rem)/1.35 Golos,sans-serif}
+.monthly-prize .icon{width:32px;height:32px;flex-shrink:0;color:var(--gold)}
+.monthly-prize div{display:flex;flex:1;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}
+.monthly-prize strong{font:400 clamp(1.05rem,3.8vw,1.65rem)/1.2 Russo,sans-serif;color:var(--gold)}
 .season-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}
 .league-main,.vault{min-width:0;border:3px solid #060607;box-shadow:none;background:#201e22;border-radius:8px;overflow:hidden}
 .standings-head,.mine,.locker-end,.token-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
